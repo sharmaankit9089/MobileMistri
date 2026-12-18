@@ -36,7 +36,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   font-weight: 600; text-align: left; padding: 12px 15px;
   transition: border-color .2s, background .2s, color .2s;
 }
-.mm-option:hover, .mm-option[aria-pressed=true] { color: var(--violet); border-color: var(--violet); background: var(--soft); }
+.mm-option[aria-pressed=true] { color: var(--violet); border-color: var(--violet); background: var(--soft); }
+@media (hover: hover) and (pointer: fine) {
+  .mm-option[aria-pressed=false]:hover { border-color: #b6b1cb; }
+}
 .mm-btn-primary, .mm-btn-secondary { justify-content: center; line-height: 1.3; text-align: center; }
 .mm-btn-primary svg, .mm-btn-secondary svg { flex-shrink: 0; }
 .mm-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font: 800 29px/1 var(--display); letter-spacing: -.055em; }

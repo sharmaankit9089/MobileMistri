@@ -37,7 +37,10 @@
   white-space: nowrap;
 }
 .part-prices li > button { padding: 11px; border: 1px solid var(--line); margin-top: 6px; border-radius: 10px; }
-.part-prices button:is(:hover,[aria-pressed=true]) { border-color: var(--violet); color: var(--violet); background: var(--soft); }
+.part-prices button[aria-pressed=true] { border-color: var(--violet); color: var(--violet); background: var(--soft); }
+@media (hover: hover) and (pointer: fine) {
+  .part-prices button[aria-pressed=false]:hover { border-color: #b6b1cb; }
+}
 .part-prices svg { flex-shrink: 0; }
 .price-lookup .part-prices ul, .model-rates .part-prices ul { columns: 3 285px; column-gap: 36px; }
 @media (max-width: 480px) {
