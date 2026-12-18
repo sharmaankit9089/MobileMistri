@@ -1,11 +1,6 @@
-import React, { useEffect } from "react";
 import { Shield } from "lucide-react";
 
 export default function PrivacyPolicy() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="pt-24 pb-16 bg-slate-50 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,7 +41,7 @@ export default function PrivacyPolicy() {
                 <li>To register you as a new customer and schedule appointments.</li>
                 <li>To process and deliver your repair service.</li>
                 <li>To manage our relationship with you, including asking you to leave a review or take a survey.</li>
-                <li>To contact you regarding warranty claims or service updates.</li>
+                <li>To respond to your warranty questions or share service updates.</li>
               </ul>
             </section>
 

@@ -6,22 +6,23 @@ import BrandIcon from "../components/BrandIcon";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { ShieldCheck, Clock4, BadgeIndianRupee, ArrowRight, MapPin, Wrench } from "lucide-react";
 import { parseSpintax } from "../lib/spintax";
+import { OTHER_MODEL } from "../lib/contentData";
 import { slugify } from "../lib/slugify";
 import { BRAND_SEO_DATA, CITY_SEO_DATA, CITY_ARTICLE_SPINTAX } from "../lib/seoContent";
 
 export default function CityPage() {
   const { city, brand } = useParams();
-  const { content } = useContent();
+  const { content, chooseCity } = useContent();
   const c = content?.cities?.find((x) => x.slug === city);
   const b = brand && content ? content.brands.find((x) => x.slug === brand) : null;
   const seed = `${city}-${brand || 'all'}`;
 
   const citySeoRaw = c ? (CITY_SEO_DATA[c.slug] || { areas: [], local_text: "" }) : { areas: [], local_text: "" };
   const brandSeoRaw = b ? (BRAND_SEO_DATA[b.slug] || {}) : {};
-  
+
   const citySeo = { ...citySeoRaw, local_text: parseSpintax(citySeoRaw.local_text, seed) };
-  const brandSeo = { 
-    ...brandSeoRaw, 
+  const brandSeo = {
+    ...brandSeoRaw,
     premium_messaging: parseSpintax(brandSeoRaw.premium_messaging, seed),
     faq_a: parseSpintax(brandSeoRaw.faq_a, seed),
     common_heading: parseSpintax(brandSeoRaw.common_heading, seed)
@@ -114,22 +115,21 @@ export default function CityPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-zinc-50 to-blue-50/40">
-        <div className="absolute top-1/4 -right-20 w-96 h-96 rounded-full bg-[#002FA7]/5 blur-3xl" />
+        <div className="absolute top-1/4 -right-20 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="inline-flex items-center gap-2 bg-[#EEF2FF] border border-[#002FA7]/20 text-[#002FA7] text-xs font-semibold px-4 py-2 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-[var(--soft)] border border-primary/20 text-primary text-xs font-semibold px-4 py-2 rounded-full mb-6">
             {c.region} · Doorstep service
           </div>
           <h1 className="font-display text-4xl md:text-6xl text-zinc-900 leading-tight">
-            {title.split(" in ")[0]} in <span className="text-[#002FA7]">{c.name}</span>
+            {title.split(" in ")[0]} in <span className="text-primary">{c.name}</span>
           </h1>
           <p className="mt-5 text-zinc-500 max-w-2xl text-lg">{subtitle}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <EnquirySheet
               trigger={<button className="mm-btn-primary" data-testid="city-get-quote">{brandSeo.cta || "Get free quote"} <ArrowRight className="h-4 w-4" /></button>}
               defaultValues={{ city: c.name, brand: b?.slug || "" }}
-              source={`city-${c.slug}${b ? "-" + b.slug : ""}`}
             />
-            <Link to="/book" className="mm-btn-secondary">
+            <Link to={b ? `/book?brand=${b.slug}` : "/book"} onClick={() => chooseCity(c)} className="mm-btn-secondary">
               Book step-by-step
             </Link>
           </div>
@@ -149,7 +149,7 @@ export default function CityPage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 bg-[#EEF2FF] rounded-2xl p-6 text-[color:var(--mm-navy)] flex items-start gap-4">
+        <div className="mt-8 bg-[var(--soft)] rounded-2xl p-6 text-[color:var(--mm-navy)] flex items-start gap-4">
           <MapPin className="h-6 w-6 shrink-0 text-[color:var(--mm-orange)]" />
           <p className="text-sm md:text-base">{citySeo.local_text} Our service areas include <strong>{citySeo.areas.join(", ")}</strong> and more.</p>
         </div>
@@ -192,14 +192,13 @@ export default function CityPage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
           <div className="label-kicker">Popular {b.name} repairs in {c.name}</div>
           <div className="mt-6 flex flex-wrap gap-2">
-            {b.models.map((m) => {
-              if (m === "Other model (specify)") {
+            {[...b.models, OTHER_MODEL].map((m) => {
+              if (m === OTHER_MODEL) {
                 return (
                   <EnquirySheet
                     key={m}
                     trigger={<button className="mm-chip" data-testid={`city-model-${m}`}>{m}</button>}
                     defaultValues={{ brand: b.slug, model: m, city: c.name }}
-                    source={`city-${c.slug}-${b.slug}-model`}
                   />
                 );
               }

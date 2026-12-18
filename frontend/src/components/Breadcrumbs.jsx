@@ -36,7 +36,7 @@ export default function Breadcrumbs({ items }) {
                   </span>
                 ) : (
                   <>
-                    <Link to={item.path} className="hover:text-[#002FA7] transition-colors">
+                    <Link to={item.path} className="hover:text-primary transition-colors">
                       {item.label}
                     </Link>
                     <ChevronRight className="w-3 h-3 mx-2 text-slate-400" />

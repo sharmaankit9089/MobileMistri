@@ -1,7 +1,6 @@
 const { run } = require("react-snap");
 const { execSync } = require("child_process");
 const os = require("os");
-const net = require("net");
 
 const PORT = 45679;
 

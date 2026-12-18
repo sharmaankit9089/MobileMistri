@@ -31,7 +31,7 @@ const ORG_SCHEMA = {
   },
   "areaServed": [
     "Delhi", "Noida", "Gurgaon", "Ghaziabad", "Faridabad",
-    "Hyderabad", "Bangalore", "Pune", "Mumbai", "Chennai"
+    "Hyderabad", "Bangalore", "Pune", "Mumbai", "Chennai", "Lucknow"
   ]
 };
 
@@ -52,20 +52,20 @@ export default function About() {
             <div>
               <p className="label-kicker mb-2">About MobileMistri</p>
               <h1 className="font-display text-4xl md:text-6xl text-zinc-900 leading-[1.05]">
-                India's most trusted <span className="text-[#002FA7]">doorstep</span> mobile repair brand.
+                India's most trusted <span className="text-primary">doorstep</span> mobile repair brand.
               </h1>
               <p className="mt-6 text-lg text-zinc-600 leading-relaxed">
                 A unit of Ring N Relax Services Pvt. Ltd., MobileMistri organises India's fragmented mobile repairing market with verified technicians, genuine parts, transparent pricing and a 6–12 month service warranty — delivered at your door or at our neatly-branded Mobile Repair Support Hubs.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <EnquirySheet trigger={<button className="mm-btn-primary" data-testid="about-cta">Talk to us</button>} source="about" />
+                <EnquirySheet trigger={<button className="mm-btn-primary" data-testid="about-cta">Talk to us</button>} />
                 <Link to="/book" className="mm-btn-secondary">Book a repair</Link>
               </div>
             </div>
             <div className="rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
               <img
-                src="https://customer-assets.emergentagent.com/job_quick-phone-repair-4/artifacts/549c59kb_ChatGPT%20Image%20Apr%2020%2C%202026%2C%2001_22_06%20AM.png"
-                alt="MobileMistri storefront — in-store repairs plus doorstep service"
+                src="/images/doorstep-small.webp"
+                alt="MobileMistri technician at a doorstep repair visit"
                 className="w-full h-auto block"
                 data-testid="about-hero-img"
               />
@@ -81,8 +81,8 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {VALUES.map((v, i) => (
               <div key={i} className="mm-card p-6" data-testid={`about-value-${i}`}>
-                <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] flex items-center justify-center mb-4">
-                  <v.i className="w-5 h-5 text-[#002FA7]" />
+                <div className="w-10 h-10 rounded-xl bg-[var(--soft)] flex items-center justify-center mb-4">
+                  <v.i className="w-5 h-5 text-primary" />
                 </div>
                 <div className="font-display text-lg text-zinc-900">{v.t}</div>
                 <p className="text-sm text-zinc-500 mt-2 leading-relaxed">{v.d}</p>

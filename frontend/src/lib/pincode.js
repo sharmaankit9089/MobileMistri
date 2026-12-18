@@ -1,4 +1,4 @@
-// Maps the first 3 digits of an Indian PIN to one of our 9 service cities.
+// Maps the first 3 digits of an Indian PIN to one of our service cities.
 // Source: official India Post pin-code prefix ranges.
 const PREFIX_TO_CITY = {
   // Delhi
@@ -11,6 +11,7 @@ const PREFIX_TO_CITY = {
   "201205": "Ghaziabad", // exact pin handled below
   // Faridabad
   "121": "Faridabad",
+  "226": "Lucknow",
   // Hyderabad
   "500": "Hyderabad",
   "501": "Hyderabad",

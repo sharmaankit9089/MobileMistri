@@ -7,6 +7,7 @@ import { ContentProvider } from "./lib/content";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import AdsLanding from "./pages/AdsLanding";
 import RequireAdmin from "./components/RequireAdmin";
 import FloatingActions from "./components/FloatingActions";
 import EmiBanner from "./components/EmiBanner";
@@ -16,6 +17,8 @@ import Cities from "./pages/Cities";
 import CityPage from "./pages/CityPage";
 import BrandPage from "./pages/BrandPage";
 import ModelPage from "./pages/ModelPage";
+import { Contact, WarrantyPolicy } from "./pages/Support";
+import Guides from "./pages/Guides";
 import Book from "./pages/Book";
 import About from "./pages/About";
 import FAQ from "./pages/FAQ";
@@ -26,17 +29,18 @@ import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname]);
+  const { pathname, search } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname, search]);
   return null;
 }
 
 function Shell({ children, plain = false }) {
+  const { pathname } = useLocation();
   return (
     <>
-      {!plain && <EmiBanner />}
       {!plain && <Header />}
-      <main className="min-h-[60vh] pb-16">
+      {pathname === "/" && <EmiBanner />}
+      <main className="min-h-[60vh]">
         {children}
       </main>
       {!plain && <Footer />}
@@ -53,6 +57,7 @@ function App() {
         <Toaster position="top-center" richColors closeButton />
         <Routes>
           <Route path="/" element={<Shell><Home /></Shell>} />
+          <Route path="/landing-page-google-ads" element={<AdsLanding />} />
           <Route path="/services" element={<Shell><Services /></Shell>} />
           <Route path="/cities" element={<Shell><Cities /></Shell>} />
           <Route path="/city/:city" element={<Shell><CityPage /></Shell>} />
@@ -61,6 +66,9 @@ function App() {
           <Route path="/:model/:repairSlug" element={<Shell><ModelPage /></Shell>} />
           <Route path="/:model/:repairSlug/:city" element={<Shell><ModelPage /></Shell>} />
           <Route path="/book" element={<Shell><Book /></Shell>} />
+          <Route path="/contact-us" element={<Shell><Contact /></Shell>} />
+          <Route path="/warranty-policy" element={<Shell><WarrantyPolicy /></Shell>} />
+          <Route path="/blogs" element={<Shell><Guides /></Shell>} />
           <Route path="/about" element={<Shell><About /></Shell>} />
           <Route path="/faq" element={<Shell><FAQ /></Shell>} />
           <Route path="/privacy" element={<Shell><PrivacyPolicy /></Shell>} />

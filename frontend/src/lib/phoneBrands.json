@@ -1,0 +1,713 @@
+[
+  {
+    "slug": "apple",
+    "name": "Apple iPhone",
+    "tag": "iPhone repair",
+    "series": {
+      "iPhone 18": ["iPhone 18 Pro Max", "iPhone 18 Pro"],
+      "iPhone Duo": ["iPhone Duo"],
+      "iPhone 17": ["iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone 17e"],
+      "iPhone Air": ["iPhone Air"],
+      "iPhone 16": [
+        "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16",
+        "iPhone 16e"
+      ],
+      "iPhone 15": ["iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15"],
+      "iPhone 14": ["iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14"],
+      "iPhone 13": ["iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini"],
+      "iPhone 12": ["iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini"],
+      "iPhone 11": ["iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11"],
+      "iPhone SE": ["iPhone SE (3rd generation)", "iPhone SE (2nd generation)", "iPhone SE (1st generation)"],
+      "iPhone X": ["iPhone XS Max", "iPhone XS", "iPhone XR", "iPhone X"],
+      "iPhone 8": ["iPhone 8 Plus", "iPhone 8"],
+      "iPhone 7": ["iPhone 7 Plus", "iPhone 7"],
+      "iPhone 6": ["iPhone 6s Plus", "iPhone 6s", "iPhone 6 Plus", "iPhone 6"],
+      "Earlier iPhones": [
+        "iPhone 5s", "iPhone 5c", "iPhone 5", "iPhone 4s",
+        "iPhone 4", "iPhone 3GS", "iPhone 3G", "iPhone (1st generation)"
+      ]
+    }
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "tag": "Galaxy repair",
+    "series": {
+      "Galaxy S26": ["Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26", "Galaxy S26 FE"],
+      "Galaxy Z Fold": [
+        "Galaxy Z Fold 8 Ultra", "Galaxy Z Fold 8", "Galaxy Z Fold 7", "Galaxy Z Fold 6",
+        "Galaxy Z Fold 5", "Galaxy Z Fold 4", "Galaxy Z Fold 3", "Galaxy Z Fold 2",
+        "Galaxy Fold"
+      ],
+      "Galaxy Z Flip": [
+        "Galaxy Z Flip 8", "Galaxy Z Flip 7 FE", "Galaxy Z Flip 7", "Galaxy Z Flip 6",
+        "Galaxy Z Flip 5", "Galaxy Z Flip 4", "Galaxy Z Flip 3", "Galaxy Z Flip 5G",
+        "Galaxy Z Flip"
+      ],
+      "Galaxy Z TriFold": ["Galaxy Z TriFold"],
+      "Galaxy A": [
+        "Galaxy A57 5G", "Galaxy A37 5G", "Galaxy A27 5G", "Galaxy A18 4G",
+        "Galaxy A08", "Galaxy A07s", "Galaxy A07 5G", "Galaxy A17 5G",
+        "Galaxy A17 4G", "Galaxy A07 4G", "Galaxy A56 5G", "Galaxy A36 5G",
+        "Galaxy A26 5G", "Galaxy A16 5G", "Galaxy A06 5G", "Galaxy A06",
+        "Galaxy A55", "Galaxy A35", "Galaxy A15", "Galaxy A05s",
+        "Galaxy A05", "Galaxy A54 5G", "Galaxy A34 5G", "Galaxy A25",
+        "Galaxy A24", "Galaxy A14", "Galaxy A04s", "Galaxy A04",
+        "Galaxy A73 5G", "Galaxy A53 5G", "Galaxy A33 5G", "Galaxy A23",
+        "Galaxy A13", "Galaxy A03s", "Galaxy A72", "Galaxy A52s 5G",
+        "Galaxy A52", "Galaxy A32", "Galaxy A22", "Galaxy A12",
+        "Galaxy A71", "Galaxy A51", "Galaxy A31", "Galaxy A21s",
+        "Galaxy A70", "Galaxy A50"
+      ],
+      "Galaxy M": [
+        "Galaxy M47 5G", "Galaxy M17e 5G", "Galaxy M08", "Galaxy M17 5G",
+        "Galaxy M07", "Galaxy M56 5G", "Galaxy M36 5G", "Galaxy M16 5G",
+        "Galaxy M06 5G", "Galaxy M55s 5G", "Galaxy M55", "Galaxy M35",
+        "Galaxy M15 5G", "Galaxy M05", "Galaxy M54 5G", "Galaxy M34 5G",
+        "Galaxy M14 5G", "Galaxy M53 5G", "Galaxy M33 5G", "Galaxy M13",
+        "Galaxy M52 5G", "Galaxy M32", "Galaxy M31s", "Galaxy M31",
+        "Galaxy M51", "Galaxy M21"
+      ],
+      "Galaxy F": [
+        "Galaxy F70 Pro 5G", "Galaxy F70 5G", "Galaxy F70e 5G", "Galaxy F08",
+        "Galaxy F17 5G", "Galaxy F07", "Galaxy F56 5G", "Galaxy F36 5G",
+        "Galaxy F16 5G", "Galaxy F06 5G", "Galaxy F55 5G", "Galaxy F15 5G",
+        "Galaxy F05", "Galaxy F54 5G", "Galaxy F34 5G", "Galaxy F14 5G",
+        "Galaxy F23 5G", "Galaxy F62", "Galaxy F41"
+      ],
+      "Galaxy S25": [
+        "Galaxy S25 Ultra", "Galaxy S25+", "Galaxy S25", "Galaxy S25 Edge",
+        "Galaxy S25 FE"
+      ],
+      "Galaxy S24": ["Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S24 FE"],
+      "Galaxy S23": ["Galaxy S23 Ultra", "Galaxy S23+", "Galaxy S23", "Galaxy S23 FE"],
+      "Galaxy S22": ["Galaxy S22 Ultra", "Galaxy S22+", "Galaxy S22"],
+      "Galaxy S21": ["Galaxy S21 Ultra", "Galaxy S21+", "Galaxy S21", "Galaxy S21 FE"],
+      "Galaxy S20": [
+        "Galaxy S20 Ultra", "Galaxy S20+", "Galaxy S20", "Galaxy S20 FE 5G",
+        "Galaxy S20 FE"
+      ],
+      "Galaxy S10": ["Galaxy S10+", "Galaxy S10", "Galaxy S10e", "Galaxy S10 Lite"],
+      "Earlier Galaxy S": [
+        "Galaxy S9+", "Galaxy S9", "Galaxy S8+", "Galaxy S8",
+        "Galaxy S7 Edge", "Galaxy S7", "Galaxy S6 Edge", "Galaxy S6"
+      ],
+      "Galaxy Note": [
+        "Galaxy Note 20 Ultra", "Galaxy Note 20", "Galaxy Note 10+", "Galaxy Note 10",
+        "Galaxy Note 10 Lite", "Galaxy Note 9", "Galaxy Note 8"
+      ],
+      "Galaxy XCover": ["Galaxy XCover 7 Pro", "Galaxy XCover 7", "Galaxy XCover 6 Pro"]
+    }
+  },
+  {
+    "slug": "oneplus",
+    "name": "OnePlus",
+    "tag": "OnePlus repair",
+    "series": {
+      "OnePlus 16": ["OnePlus 16"],
+      "OnePlus 15": ["OnePlus 15", "OnePlus 15R", "OnePlus 15T"],
+      "OnePlus Nord": [
+        "OnePlus Nord 6", "OnePlus Nord CE 6", "OnePlus Nord CE 6 Lite", "OnePlus Nord 5",
+        "OnePlus Nord CE 5", "OnePlus Nord 4", "OnePlus Nord CE 4", "OnePlus Nord CE 4 Lite",
+        "OnePlus Nord 3", "OnePlus Nord CE 3", "OnePlus Nord CE 3 Lite", "OnePlus Nord 2T",
+        "OnePlus Nord CE 2", "OnePlus Nord CE 2 Lite", "OnePlus Nord 2", "OnePlus Nord CE",
+        "OnePlus Nord"
+      ],
+      "OnePlus 13": ["OnePlus 13s", "OnePlus 13R", "OnePlus 13", "OnePlus 13T"],
+      "OnePlus 12": ["OnePlus 12", "OnePlus 12R"],
+      "OnePlus Open": ["OnePlus Open"],
+      "OnePlus 11": ["OnePlus 11", "OnePlus 11R"],
+      "OnePlus 10": ["OnePlus 10 Pro", "OnePlus 10T", "OnePlus 10R"],
+      "OnePlus 9": ["OnePlus 9 Pro", "OnePlus 9", "OnePlus 9R", "OnePlus 9RT"],
+      "OnePlus 8": ["OnePlus 8 Pro", "OnePlus 8", "OnePlus 8T"],
+      "OnePlus 7": ["OnePlus 7T Pro", "OnePlus 7T", "OnePlus 7 Pro", "OnePlus 7"],
+      "Earlier OnePlus": [
+        "OnePlus 6T", "OnePlus 6", "OnePlus 5T", "OnePlus 5",
+        "OnePlus 3T", "OnePlus 3", "OnePlus X", "OnePlus 2",
+        "OnePlus One"
+      ],
+      "Turbo": [
+        "OnePlus Turbo 6X Pro", "OnePlus Turbo 6X", "OnePlus Turbo 6Xs", "OnePlus Turbo 6Vs",
+        "OnePlus Turbo 6V", "OnePlus Turbo 6"
+      ],
+      "Ace": [
+        "OnePlus Ace 7 Pro", "OnePlus Ace 7", "OnePlus Ace 6 Ultra", "OnePlus Ace 6T",
+        "OnePlus Ace 6"
+      ]
+    }
+  },
+  {
+    "slug": "vivo",
+    "name": "Vivo",
+    "tag": "Vivo repair",
+    "series": {
+      "X500": ["Vivo X500 Pro Max", "Vivo X500 Pro", "Vivo X500", "Vivo X500e"],
+      "X Fold": ["Vivo X Fold 6", "Vivo X Fold 5", "Vivo X Fold 3 Pro"],
+      "V80": ["Vivo V80 FE", "Vivo V80"],
+      "S series": ["Vivo S2 FE", "Vivo S2", "Vivo S70", "Vivo S70 Flagship Edition"],
+      "X300": [
+        "Vivo X300 Ultra", "Vivo X300 FE", "Vivo X300 Pro", "Vivo X300",
+        "Vivo X300s"
+      ],
+      "T5": [
+        "Vivo T5 Pro 5G", "Vivo T5 5G", "Vivo T5e", "Vivo T5 Lite 44W 5G",
+        "Vivo T5x 5G"
+      ],
+      "V70": ["Vivo V70 Elite", "Vivo V70", "Vivo V70 FE"],
+      "Y series": [
+        "Vivo Y31t 5G", "Vivo Y51 Pro 5G", "Vivo Y21 5G", "Vivo Y11 5G",
+        "Vivo Y31 Pro 5G", "Vivo Y31 5G", "Vivo Y400 Pro 5G", "Vivo Y400 5G",
+        "Vivo Y39 5G", "Vivo Y29 5G", "Vivo Y300 Plus 5G", "Vivo Y300 5G",
+        "Vivo Y28s 5G", "Vivo Y28e 5G", "Vivo Y28 5G", "Vivo Y200 Pro 5G",
+        "Vivo Y200e 5G", "Vivo Y200 5G", "Vivo Y100", "Vivo Y100A",
+        "Vivo Y56", "Vivo Y36", "Vivo Y27", "Vivo Y22",
+        "Vivo Y21", "Vivo Y20", "Vivo Y19", "Vivo Y16",
+        "Vivo Y15", "Vivo Y12", "Vivo Y02"
+      ],
+      "X200": ["Vivo X200 FE", "Vivo X200 Pro", "Vivo X200", "Vivo X200 Ultra"],
+      "V60": ["Vivo V60e", "Vivo V60"],
+      "T4": [
+        "Vivo T4 Pro 5G", "Vivo T4 Ultra", "Vivo T4 5G", "Vivo T4R 5G",
+        "Vivo T4 Lite 5G", "Vivo T4x 5G"
+      ],
+      "V50": ["Vivo V50", "Vivo V50e"],
+      "V40": ["Vivo V40 Pro", "Vivo V40", "Vivo V40e"],
+      "Earlier V": [
+        "Vivo V30 Pro", "Vivo V30", "Vivo V30e", "Vivo V29 Pro",
+        "Vivo V29", "Vivo V29e", "Vivo V27 Pro", "Vivo V27",
+        "Vivo V25 Pro", "Vivo V25", "Vivo V23 Pro", "Vivo V23",
+        "Vivo V21", "Vivo V20", "Vivo V19", "Vivo V17 Pro",
+        "Vivo V15 Pro"
+      ],
+      "Earlier T": [
+        "Vivo T3 Ultra", "Vivo T3 Pro", "Vivo T3", "Vivo T3 Lite",
+        "Vivo T3x", "Vivo T2 Pro", "Vivo T2", "Vivo T2x",
+        "Vivo T1 Pro", "Vivo T1 5G"
+      ],
+      "Earlier X": [
+        "Vivo X100 Pro", "Vivo X100", "Vivo X90 Pro", "Vivo X90",
+        "Vivo X80 Pro", "Vivo X80", "Vivo X70 Pro+", "Vivo X70 Pro",
+        "Vivo X60 Pro+", "Vivo X60 Pro", "Vivo X60"
+      ]
+    }
+  },
+  {
+    "slug": "oppo",
+    "name": "OPPO",
+    "tag": "OPPO repair",
+    "series": {
+      "Find X": [
+        "OPPO Find X10 Pro Max", "OPPO Find X10", "OPPO Find X10 Pro", "OPPO Find X10 E",
+        "OPPO Find X9 Ultra", "OPPO Find X9s", "OPPO Find X9 Pro", "OPPO Find X9",
+        "OPPO Find X8 Pro", "OPPO Find X8", "OPPO Find X8 Ultra", "OPPO Find X2"
+      ],
+      "Reno17": ["OPPO Reno17 Pro", "OPPO Reno17"],
+      "Reno16": [
+        "OPPO Reno16 5G", "OPPO Reno16c 5G", "OPPO Reno16 Pro", "OPPO Reno16F 5G",
+        "OPPO Reno16t"
+      ],
+      "F series": [
+        "OPPO F35 Pro 5G", "OPPO F35 5G", "OPPO F33 Pro 5G", "OPPO F33 5G",
+        "OPPO F31 Pro+ 5G", "OPPO F31 Pro 5G", "OPPO F31 5G", "OPPO F29 Pro 5G",
+        "OPPO F29 5G", "OPPO F27 Pro+ 5G", "OPPO F27 5G", "OPPO F25 Pro 5G",
+        "OPPO F23", "OPPO F21s Pro", "OPPO F21 Pro", "OPPO F19 Pro+",
+        "OPPO F19 Pro", "OPPO F19", "OPPO F17 Pro", "OPPO F17",
+        "OPPO F15", "OPPO F11 Pro", "OPPO F11"
+      ],
+      "K series": [
+        "OPPO K14 Plus 5G", "OPPO K14 Lite", "OPPO K14 5G", "OPPO K14x 5G",
+        "OPPO K13 Turbo Pro 5G", "OPPO K13 Turbo 5G", "OPPO K13x 5G", "OPPO K13 5G",
+        "OPPO K12x 5G", "OPPO K10 5G", "OPPO K10"
+      ],
+      "A series": [
+        "OPPO A6c 4G", "OPPO A6s 5G", "OPPO A6 5G", "OPPO A6x",
+        "OPPO A6 Pro 5G", "OPPO A6x 5G", "OPPO A5x", "OPPO A5 5G",
+        "OPPO A5x 5G", "OPPO A5 Pro 5G", "OPPO A3 Pro 5G", "OPPO A3x 5G",
+        "OPPO A3 5G", "OPPO A3x", "OPPO A79 5G", "OPPO A78 5G",
+        "OPPO A78", "OPPO A59 5G", "OPPO A58", "OPPO A57",
+        "OPPO A38", "OPPO A18", "OPPO A17", "OPPO A16",
+        "OPPO A15", "OPPO A12"
+      ],
+      "Reno15": ["OPPO Reno15 Pro Mini 5G", "OPPO Reno15 Pro 5G", "OPPO Reno15 5G", "OPPO Reno15c 5G"],
+      "Reno14": ["OPPO Reno14 Pro 5G", "OPPO Reno14 5G"],
+      "Reno13": ["OPPO Reno13 Pro 5G", "OPPO Reno13 5G"],
+      "Earlier Reno": [
+        "OPPO Reno12 Pro 5G", "OPPO Reno12 5G", "OPPO Reno11 Pro", "OPPO Reno11",
+        "OPPO Reno10 Pro+", "OPPO Reno10 Pro", "OPPO Reno10", "OPPO Reno8 Pro",
+        "OPPO Reno8", "OPPO Reno8 T", "OPPO Reno7 Pro", "OPPO Reno7",
+        "OPPO Reno6 Pro", "OPPO Reno6", "OPPO Reno5 Pro", "OPPO Reno4 Pro",
+        "OPPO Reno3 Pro", "OPPO Reno2"
+      ],
+      "Find N": ["OPPO Find N6", "OPPO Find N5", "OPPO Find N3 Flip", "OPPO Find N2 Flip"]
+    }
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "tag": "Xiaomi and Mi repair",
+    "series": {
+      "Xiaomi 17": [
+        "Xiaomi 17T", "Xiaomi 17 Ultra", "Xiaomi 17", "Xiaomi 17T Pro",
+        "Xiaomi 17 Pro Max", "Xiaomi 17 Pro", "Xiaomi 17 Max"
+      ],
+      "Xiaomi 18": ["Xiaomi 18 Pro Max", "Xiaomi 18 Pro", "Xiaomi 18", "Xiaomi 18 Fold"],
+      "Xiaomi 15": [
+        "Xiaomi 15 Ultra", "Xiaomi 15 Pro", "Xiaomi 15", "Xiaomi 15T Pro",
+        "Xiaomi 15T", "Xiaomi 15S Pro"
+      ],
+      "Xiaomi 14": [
+        "Xiaomi 14 Ultra", "Xiaomi 14 Pro", "Xiaomi 14 Civi", "Xiaomi 14",
+        "Xiaomi 14T Pro", "Xiaomi 14T"
+      ],
+      "Xiaomi 13": [
+        "Xiaomi 13 Pro", "Xiaomi 13", "Xiaomi 13 Ultra", "Xiaomi 13T Pro",
+        "Xiaomi 13T"
+      ],
+      "Mix": ["Xiaomi Mix Flip 2", "Xiaomi Mix Flip", "Xiaomi Mix Fold 4"],
+      "Xiaomi 12": ["Xiaomi 12 Pro", "Xiaomi 12", "Xiaomi 12T Pro", "Xiaomi 12T"],
+      "Mi 11": [
+        "Mi 11 Ultra", "Mi 11X Pro", "Mi 11X", "Mi 11 Lite",
+        "Xiaomi 11 Lite NE 5G", "Xiaomi 11i HyperCharge", "Xiaomi 11i", "Xiaomi 11T Pro"
+      ],
+      "Earlier Mi": [
+        "Mi 10T Pro", "Mi 10T", "Mi 10", "Mi 10i",
+        "Mi A3", "Mi A2", "Mi A1", "Mi Max 2",
+        "Mi Max"
+      ]
+    }
+  },
+  {
+    "slug": "realme",
+    "name": "Realme",
+    "tag": "Realme repair",
+    "series": {
+      "Realme 16": [
+        "Realme 16x 5G", "Realme 16 5G", "Realme 16T 5G", "Realme 16 Pro+ 5G",
+        "Realme 16 Pro 5G"
+      ],
+      "GT": [
+        "Realme GT 8 Pro", "Realme GT 8", "Realme GT 7 Pro", "Realme GT 7T",
+        "Realme GT 7", "Realme GT 6T", "Realme GT 6", "Realme GT Neo 3T",
+        "Realme GT Neo 3", "Realme GT 2 Pro", "Realme GT 2", "Realme GT Master Edition"
+      ],
+      "P series": [
+        "Realme P4s Lite", "Realme P4s 5G", "Realme P4R 5G", "Realme P4 Lite 5G",
+        "Realme P4 Lite", "Realme P4 Power 5G", "Realme P4x 5G", "Realme P4 Pro 5G",
+        "Realme P4 5G", "Realme P3 Ultra", "Realme P3 Pro", "Realme P3",
+        "Realme P3x", "Realme P2 Pro", "Realme P1 Pro", "Realme P1 Speed",
+        "Realme P1"
+      ],
+      "Narzo": [
+        "Realme Narzo 100x 5G", "Realme Narzo 100 Lite 5G", "Realme Narzo Power 5G", "Realme Narzo 90x 5G",
+        "Realme Narzo 90 5G", "Realme Narzo 80 Lite", "Realme Narzo 80 Lite 5G", "Realme Narzo 80 Pro",
+        "Realme Narzo 80x 5G", "Realme Narzo 70 Pro", "Realme Narzo 70", "Realme Narzo 70 Turbo",
+        "Realme Narzo 70x", "Realme Narzo N65", "Realme Narzo N63", "Realme Narzo 60 Pro",
+        "Realme Narzo 60", "Realme Narzo 60x", "Realme Narzo N55", "Realme Narzo 50 Pro",
+        "Realme Narzo 50", "Realme Narzo 30"
+      ],
+      "C series": [
+        "Realme C100i", "Realme C100x", "Realme C100 5G", "Realme C100 4G",
+        "Realme C83 5G", "Realme C85 5G", "Realme C75", "Realme C73 5G",
+        "Realme C71", "Realme C67", "Realme C65", "Realme C63 5G",
+        "Realme C63", "Realme C61", "Realme C55", "Realme C53",
+        "Realme C35", "Realme C33", "Realme C25", "Realme C21",
+        "Realme C15", "Realme C12", "Realme C11"
+      ],
+      "Realme 15": ["Realme 15x 5G", "Realme 15T", "Realme 15 Pro 5G", "Realme 15 5G"],
+      "Realme 14": ["Realme 14 Pro+ 5G", "Realme 14 Pro 5G", "Realme 14T 5G", "Realme 14x 5G"],
+      "Realme 13": ["Realme 13 Pro+ 5G", "Realme 13 Pro", "Realme 13+ 5G", "Realme 13 5G"],
+      "Realme 12": [
+        "Realme 12 Pro+", "Realme 12 Pro", "Realme 12+ 5G", "Realme 12x 5G",
+        "Realme 12 5G"
+      ],
+      "Earlier Realme": [
+        "Realme 11 Pro+", "Realme 11 Pro", "Realme 11 5G", "Realme 11x",
+        "Realme 10 Pro+", "Realme 10 Pro", "Realme 10", "Realme 9 Pro+",
+        "Realme 9 Pro", "Realme 9i", "Realme 9", "Realme 8 Pro",
+        "Realme 8", "Realme 8i", "Realme 7 Pro", "Realme 7",
+        "Realme 6 Pro", "Realme 6", "Realme 5 Pro", "Realme 5",
+        "Realme 3 Pro", "Realme 3", "Realme 2 Pro", "Realme 2",
+        "Realme 1"
+      ]
+    }
+  },
+  {
+    "slug": "google-pixel",
+    "name": "Google Pixel",
+    "tag": "Pixel repair",
+    "series": {
+      "Pixel 11": ["Pixel 11 Pro XL", "Pixel 11 Pro Fold", "Pixel 11 Pro", "Pixel 11"],
+      "Pixel 10": [
+        "Pixel 10 Pro XL", "Pixel 10 Pro Fold", "Pixel 10 Pro", "Pixel 10",
+        "Pixel 10a"
+      ],
+      "Pixel 9": [
+        "Pixel 9 Pro XL", "Pixel 9 Pro Fold", "Pixel 9 Pro", "Pixel 9",
+        "Pixel 9a"
+      ],
+      "Pixel 8": ["Pixel 8 Pro", "Pixel 8", "Pixel 8a"],
+      "Pixel Fold": ["Pixel Fold"],
+      "Pixel 7": ["Pixel 7 Pro", "Pixel 7", "Pixel 7a"],
+      "Pixel 6": ["Pixel 6 Pro", "Pixel 6", "Pixel 6a"],
+      "Pixel 5": ["Pixel 5", "Pixel 5a 5G"],
+      "Pixel 4": ["Pixel 4 XL", "Pixel 4", "Pixel 4a 5G", "Pixel 4a"],
+      "Earlier Pixels": [
+        "Pixel 3a XL", "Pixel 3a", "Pixel 3 XL", "Pixel 3",
+        "Pixel 2 XL", "Pixel 2", "Pixel XL", "Pixel"
+      ]
+    }
+  },
+  {
+    "slug": "motorola",
+    "name": "Motorola",
+    "tag": "Moto repair",
+    "series": {
+      "Signature": ["Motorola Signature 27", "Motorola Signature"],
+      "Edge 70": [
+        "Motorola Edge 70 Neo", "Motorola Edge 70 Max", "Motorola Edge 70 Pro+", "Motorola Edge 70 Pro",
+        "Motorola Edge 70 Fusion+", "Motorola Edge 70 Fusion", "Motorola Edge 70"
+      ],
+      "Razr": [
+        "Motorola Razr Fold", "Motorola Razr 60 Ultra", "Motorola Razr 60", "Motorola Razr 50 Ultra",
+        "Motorola Razr 50", "Motorola Razr 40 Ultra", "Motorola Razr 40"
+      ],
+      "Moto G": [
+        "Moto G Max", "Moto G77 Power", "Moto G37 Power", "Moto G37",
+        "Moto G87", "Moto G77", "Moto G67", "Moto G47",
+        "Moto G67 Power", "Moto G57 Power", "Moto G57", "Moto G06 Power",
+        "Moto G06", "Moto G86 Power", "Moto G86", "Moto G96",
+        "Moto G85", "Moto G75", "Moto G64", "Moto G45",
+        "Moto G35", "Moto G05", "Moto G84", "Moto G73",
+        "Moto G54", "Moto G34", "Moto G24 Power", "Moto G14",
+        "Moto G04", "Moto G04s", "Moto G82", "Moto G72",
+        "Moto G62", "Moto G52", "Moto G42", "Moto G32",
+        "Moto G22", "Moto G71", "Moto G60", "Moto G40 Fusion",
+        "Moto G55 5G", "Moto G200 5G", "Moto G51 5G", "Moto G31",
+        "Moto G 5G (2021)", "Moto G9 Power", "Moto G9", "Moto G 5G", "Moto G10 Power"
+      ],
+      "Edge 60": [
+        "Motorola Edge 60 Pro", "Motorola Edge 60 Fusion", "Motorola Edge 60 Neo", "Motorola Edge 60 Stylus",
+        "Motorola Edge 60"
+      ],
+      "Edge 50": [
+        "Motorola Edge 50 Ultra", "Motorola Edge 50 Pro", "Motorola Edge 50 Fusion", "Motorola Edge 50 Neo",
+        "Motorola Edge 50"
+      ],
+      "Earlier Edge": [
+        "Motorola Edge 40 Neo", "Motorola Edge 40", "Motorola Edge 30 Ultra", "Motorola Edge 30 Fusion",
+        "Motorola Edge 30 Pro", "Motorola Edge 30", "Motorola Edge 20 Fusion", "Motorola Edge 20 Pro",
+        "Motorola Edge 20", "Motorola Edge 40 Pro", "Motorola Edge 30 Neo", "Motorola Edge+"
+      ],
+      "Motorola One": ["Motorola One Fusion+", "Motorola One Fusion"],
+      "ThinkPhone": ["Motorola ThinkPhone"],
+      "Moto E": [
+        "Moto E32", "Moto E22s", "Moto E13", "Moto E40",
+        "Moto E7 Power"
+      ]
+    }
+  },
+  {
+    "slug": "redmi",
+    "name": "Redmi",
+    "tag": "Redmi repair",
+    "series": {
+      "Note 17": ["Redmi Note 17 Pro Max 5G", "Redmi Note 17 Pro 5G", "Redmi Note 17 5G"],
+      "Redmi 17": ["Redmi 17C 5G", "Redmi 17 5G", "Redmi 17C"],
+      "Turbo": ["Redmi Turbo 5", "Redmi Turbo 5 Max"],
+      "Note 15": ["Redmi Note 15 Pro+ 5G", "Redmi Note 15 Pro 5G", "Redmi Note 15 5G"],
+      "Redmi 15": ["Redmi 15A 5G", "Redmi 15 5G", "Redmi 15C 5G"],
+      "A series": [
+        "Redmi A7 Pro 5G", "Redmi A7 Pro", "Redmi A7", "Redmi A5",
+        "Redmi A4 5G", "Redmi A3x", "Redmi A3", "Redmi A2+",
+        "Redmi A2", "Redmi A1+", "Redmi A1"
+      ],
+      "Note 14": ["Redmi Note 14 Pro+ 5G", "Redmi Note 14 Pro 5G", "Redmi Note 14 5G"],
+      "Note 13": ["Redmi Note 13 Pro+ 5G", "Redmi Note 13 Pro", "Redmi Note 13"],
+      "Note 12": ["Redmi Note 12 Pro+ 5G", "Redmi Note 12 Pro 5G", "Redmi Note 12 5G", "Redmi Note 12 4G"],
+      "Note 11": [
+        "Redmi Note 11 Pro+ 5G", "Redmi Note 11 Pro", "Redmi Note 11T 5G", "Redmi Note 11S",
+        "Redmi Note 11 SE", "Redmi Note 11"
+      ],
+      "Note 10": [
+        "Redmi Note 10 Pro Max", "Redmi Note 10 Pro", "Redmi Note 10S", "Redmi Note 10T 5G",
+        "Redmi Note 10"
+      ],
+      "Earlier Note": [
+        "Redmi Note 9 Pro Max", "Redmi Note 9 Pro", "Redmi Note 9", "Redmi Note 8 Pro",
+        "Redmi Note 8", "Redmi Note 7 Pro", "Redmi Note 7S", "Redmi Note 7",
+        "Redmi Note 6 Pro", "Redmi Note 5 Pro", "Redmi Note 5", "Redmi Note 4"
+      ],
+      "Earlier Redmi": [
+        "Redmi 14C 5G", "Redmi 13 5G", "Redmi 13C 5G", "Redmi 13C",
+        "Redmi 12 5G", "Redmi 12", "Redmi 12C", "Redmi 11 Prime 5G",
+        "Redmi 11 Prime", "Redmi 10 Prime", "Redmi 10 Power", "Redmi 10A",
+        "Redmi 10", "Redmi 9 Prime", "Redmi 9 Power", "Redmi 9",
+        "Redmi 9A", "Redmi 9i", "Redmi 8A Dual", "Redmi 8A",
+        "Redmi 8", "Redmi 7A", "Redmi 7", "Redmi 6A",
+        "Redmi 6", "Redmi 5A", "Redmi 5", "Redmi 4A",
+        "Redmi 4"
+      ],
+      "K series": [
+        "Redmi K90 Ultra", "Redmi K90 Max", "Redmi K90 Pro Max", "Redmi K90",
+        "Redmi K50i", "Redmi K20 Pro", "Redmi K20"
+      ]
+    }
+  },
+  {
+    "slug": "poco",
+    "name": "POCO",
+    "tag": "POCO repair",
+    "series": {
+      "X series": [
+        "POCO X8 Pro Max 5G", "POCO X8 Pro 5G", "POCO X8 Power", "POCO X8",
+        "POCO X8s", "POCO X7 Pro", "POCO X7", "POCO X6 Pro",
+        "POCO X6 Neo", "POCO X6", "POCO X5 Pro", "POCO X5",
+        "POCO X4 Pro", "POCO X3 Pro", "POCO X3", "POCO X2"
+      ],
+      "F series": [
+        "POCO F9 Ultra", "POCO F9 Pro", "POCO F8 Ultra", "POCO F8 Pro",
+        "POCO F7 5G", "POCO F7 Ultra", "POCO F7 Pro", "POCO F6 Pro",
+        "POCO F6", "POCO F5", "POCO F4", "POCO F3 GT",
+        "POCO F1"
+      ],
+      "M series": [
+        "POCO M8x 5G", "POCO M8 Power", "POCO M8 Pro 5G", "POCO M8 5G",
+        "POCO M8s 5G", "POCO M7 Plus 5G", "POCO M7 5G", "POCO M7 Pro",
+        "POCO M6 Plus 5G", "POCO M6 Pro", "POCO M6 5G", "POCO M5",
+        "POCO M4 Pro 5G", "POCO M4 Pro", "POCO M4 5G", "POCO M3 Pro",
+        "POCO M3", "POCO M2 Pro", "POCO M2"
+      ],
+      "C series": [
+        "POCO C85x 5G", "POCO C85 5G", "POCO C85", "POCO C81 Pro",
+        "POCO C81x", "POCO C81", "POCO C75 5G", "POCO C71",
+        "POCO C65", "POCO C61", "POCO C55", "POCO C51",
+        "POCO C50", "POCO C31", "POCO C3"
+      ]
+    }
+  },
+  {
+    "slug": "iqoo",
+    "name": "iQOO",
+    "tag": "iQOO repair",
+    "series": {
+      "Flagships": [
+        "iQOO 16", "iQOO 16s", "iQOO 15R", "iQOO 15",
+        "iQOO 15 Ultra", "iQOO 15T", "iQOO 13", "iQOO 12",
+        "iQOO 11", "iQOO 9T", "iQOO 9 Pro", "iQOO 9",
+        "iQOO 9 SE", "iQOO 7 Legend", "iQOO 7", "iQOO 3"
+      ],
+      "Z11": [
+        "iQOO Z11xa 5G", "iQOO Z11 5G", "iQOO Z11 Lite 44W 5G", "iQOO Z11x 5G",
+        "iQOO Z11 Turbo"
+      ],
+      "Neo": [
+        "iQOO Neo 12", "iQOO Neo 11 Ultra", "iQOO Neo 11", "iQOO Neo 10",
+        "iQOO Neo 10R", "iQOO Neo 9 Pro", "iQOO Neo 7 Pro", "iQOO Neo 7",
+        "iQOO Neo 6"
+      ],
+      "Z10": ["iQOO Z10R 5G", "iQOO Z10 Lite 5G", "iQOO Z10x 5G", "iQOO Z10 5G"],
+      "Z9": [
+        "iQOO Z9s Pro 5G", "iQOO Z9s 5G", "iQOO Z9 Lite 5G", "iQOO Z9x 5G",
+        "iQOO Z9 5G"
+      ],
+      "Earlier Z": [
+        "iQOO Z7 Pro 5G", "iQOO Z7s 5G", "iQOO Z7 5G", "iQOO Z6 Pro 5G",
+        "iQOO Z6 Lite 5G", "iQOO Z6 5G", "iQOO Z5", "iQOO Z3"
+      ]
+    }
+  },
+  {
+    "slug": "nothing",
+    "name": "Nothing",
+    "tag": "Nothing and CMF repair",
+    "series": {
+      "Phone (4a / 4b)": ["Nothing Phone (4b)", "Nothing Phone (4a) Pro", "Nothing Phone (4a)"],
+      "Phone (3)": ["Nothing Phone (3)", "Nothing Phone (3a) Pro", "Nothing Phone (3a)", "Nothing Phone (3a) Lite"],
+      "Phone (2)": ["Nothing Phone (2a) Plus", "Nothing Phone (2a)", "Nothing Phone (2)"],
+      "Phone (1)": ["Nothing Phone (1)"],
+      "CMF": ["CMF Phone 2 Pro", "CMF Phone 1"]
+    }
+  },
+  {
+    "slug": "infinix",
+    "name": "Infinix",
+    "tag": "Infinix repair",
+    "series": {
+      "GT": [
+        "Infinix GT 50 Pro", "Infinix GT 30 Pro 5G+", "Infinix GT 30 5G+", "Infinix GT 20 Pro",
+        "Infinix GT 10 Pro"
+      ],
+      "Hot": [
+        "Infinix Hot 70 Pro 5G+", "Infinix Hot 70", "Infinix Hot 60i 5G", "Infinix Hot 60 5G+",
+        "Infinix Hot 50 5G", "Infinix Hot 40i", "Infinix Hot 30 5G", "Infinix Hot 30i",
+        "Infinix Hot 20 5G"
+      ],
+      "Note": [
+        "Infinix Note 60 Pro", "Infinix Note 60 Ultra", "Infinix Note Edge", "Infinix Note 50s 5G+",
+        "Infinix Note 50x 5G+", "Infinix Note 40 Pro+ 5G", "Infinix Note 40 Pro 5G", "Infinix Note 40 5G",
+        "Infinix Note 30 5G", "Infinix Note 12 Pro 5G", "Infinix Note 40X 5G"
+      ],
+      "Smart": [
+        "Infinix Smart 20 HD", "Infinix Smart 20", "Infinix Smart 10", "Infinix Smart 9 HD",
+        "Infinix Smart 8 Plus", "Infinix Smart 8", "Infinix Smart 8 HD", "Infinix Smart 7"
+      ],
+      "Zero": ["Infinix Zero Flip", "Infinix Zero 40 5G", "Infinix Zero 30 5G", "Infinix Zero Ultra"]
+    }
+  },
+  {
+    "slug": "tecno",
+    "name": "Tecno",
+    "tag": "Tecno repair",
+    "series": {
+      "Pova": [
+        "Tecno Pova 8 5G", "Tecno Pova Curve 2 5G", "Tecno Pova Slim 5G", "Tecno Pova 7 Pro 5G",
+        "Tecno Pova 7 5G", "Tecno Pova Curve 5G", "Tecno Pova 6 Neo 5G", "Tecno Pova 6 Pro 5G",
+        "Tecno Pova 5 Pro 5G", "Tecno Pova 5"
+      ],
+      "Spark": [
+        "Tecno Spark 50S 5G", "Tecno Spark 50 5G", "Tecno Spark 50 Pro", "Tecno Spark Go 3 Pro",
+        "Tecno Spark Go 3", "Tecno Spark Go 5G", "Tecno Spark Go 2", "Tecno Spark 40 Pro+",
+        "Tecno Spark 40 Pro", "Tecno Spark 40", "Tecno Spark 30C 5G", "Tecno Spark 30",
+        "Tecno Spark 20 Pro 5G", "Tecno Spark 20", "Tecno Spark 20C", "Tecno Spark Go (2024)",
+        "Tecno Spark 10 5G"
+      ],
+      "Camon": [
+        "Tecno Camon Slim 5G", "Tecno Camon 50 Ultra 5G", "Tecno Camon 50 Pro", "Tecno Camon 50",
+        "Tecno Camon 40 Premier 5G", "Tecno Camon 30 Premier 5G", "Tecno Camon 30 5G", "Tecno Camon 20 Pro 5G",
+        "Tecno Camon 20"
+      ],
+      "Phantom": ["Tecno Phantom V Flip 2 5G", "Tecno Phantom V Fold 2 5G", "Tecno Phantom V Flip", "Tecno Phantom V Fold"],
+      "Pop": ["Tecno Pop X", "Tecno Pop 9 5G", "Tecno Pop 9 4G", "Tecno Pop 8"]
+    }
+  },
+  {
+    "slug": "lava",
+    "name": "Lava",
+    "tag": "Lava repair",
+    "series": {
+      "Bold": [
+        "Lava Bold N4 Pro", "Lava Bold N4 5G", "Lava Bold N4 Pro 5G", "Lava Bold N4 Lite",
+        "Lava Bold N2 5G", "Lava Bold N2 Lite", "Lava Bold N2 Pro", "Lava Bold N2",
+        "Lava Bold 2 5G", "Lava Bold N1 5G", "Lava Bold N1 Pro", "Lava Bold N1",
+        "Lava Bold 5G"
+      ],
+      "Agni": ["Lava Agni 4", "Lava Agni 3", "Lava Agni 2", "Lava Agni 5G"],
+      "Virat": ["Lava Virat Curve 5G", "Lava Virat V1 Pro 5G", "Lava Virat V1 5G", "Lava Virat V1"],
+      "Shark": [
+        "Lava Shark 2 Pro 5G", "Lava Shark 2 5G", "Lava Shark 2 4G", "Lava Shark 5G",
+        "Lava Shark"
+      ],
+      "Smart": ["Lava Smart 4 Pro", "Lava Smart 4 Plus", "Lava Smart 4"],
+      "Blaze": [
+        "Lava Blaze Duo 3", "Lava Blaze Dragon 5G", "Lava Blaze Duo 5G", "Lava Blaze 3 5G",
+        "Lava Blaze X", "Lava Blaze Curve 5G", "Lava Blaze 2 5G", "Lava Blaze Pro 5G",
+        "Lava Blaze 5G"
+      ],
+      "Yuva": [
+        "Lava Yuva Star 3", "Lava Yuva Smart 2", "Lava Yuva Star 2", "Lava Yuva Smart",
+        "Lava Yuva 4", "Lava Yuva 3", "Lava Yuva 5G", "Lava Yuva 2 5G"
+      ],
+      "More Lava": [
+        "Lava Aura Curve", "Lava Play Max", "Lava Storm Lite 5G", "Lava Storm Play 5G",
+        "Lava Storm 5G", "Lava O2"
+      ]
+    }
+  },
+  {
+    "slug": "honor",
+    "name": "Honor",
+    "tag": "Honor repair",
+    "series": {
+      "Magic": [
+        "Honor Magic 9 Pro Max", "Honor Magic 8 Pro", "Honor Magic 8", "Honor Magic 7 Pro",
+        "Honor Magic 7", "Honor Magic 6 Pro", "Honor Magic 5 Pro"
+      ],
+      "Magic V": ["Honor Magic V6", "Honor Magic V5", "Honor Magic V3", "Honor Magic V2"],
+      "X series": [
+        "Honor X7c 5G", "Honor X9b", "Honor X9c", "Honor X9d",
+        "Honor X9a"
+      ],
+      "Number series": [
+        "Honor 600 Pro", "Honor 600", "Honor 600 Lite", "Honor 600 Smart 5G",
+        "Honor 600 Elite 5G", "Honor 400 Pro", "Honor 400", "Honor 400 Lite",
+        "Honor 200 Pro", "Honor 200", "Honor 200 Lite", "Honor 90",
+        "Honor 90 Lite", "Honor 20", "Honor 10", "Honor 9X",
+        "Honor 8X"
+      ]
+    }
+  },
+  {
+    "slug": "asus",
+    "name": "Asus",
+    "tag": "Asus repair",
+    "series": {
+      "ROG Phone": [
+        "Asus ROG Phone 9 Pro", "Asus ROG Phone 9", "Asus ROG Phone 9 FE", "Asus ROG Phone 8 Pro",
+        "Asus ROG Phone 8", "Asus ROG Phone 7 Ultimate", "Asus ROG Phone 7", "Asus ROG Phone 6 Pro",
+        "Asus ROG Phone 6", "Asus ROG Phone 5s", "Asus ROG Phone 5", "Asus ROG Phone 3",
+        "Asus ROG Phone 2"
+      ],
+      "Zenfone": [
+        "Asus Zenfone 12 Ultra", "Asus Zenfone 11 Ultra", "Asus Zenfone 10", "Asus Zenfone 9",
+        "Asus Zenfone 8", "Asus Zenfone Max Pro M2", "Asus Zenfone Max Pro M1"
+      ]
+    }
+  },
+  {
+    "slug": "hmd",
+    "name": "HMD",
+    "tag": "HMD repair",
+    "series": {
+      "Vibe": ["HMD Vibe2 Pro 5G", "HMD Vibe2 5G", "HMD Vibe 5G"],
+      "Crest": ["HMD Crest Max 5G", "HMD Crest 5G"],
+      "More HMD": [
+        "HMD Rise 4G", "HMD Fusion 5G", "HMD Skyline", "HMD Pulse Pro",
+        "HMD Pulse+", "HMD Pulse"
+      ]
+    }
+  },
+  {
+    "slug": "nokia",
+    "name": "Nokia",
+    "tag": "Nokia repair",
+    "series": {
+      "G series": [
+        "Nokia G42 5G", "Nokia G60 5G", "Nokia G21", "Nokia G11 Plus",
+        "Nokia G20", "Nokia G10"
+      ],
+      "C series": [
+        "Nokia C32", "Nokia C22", "Nokia C12 Pro", "Nokia C12",
+        "Nokia C31", "Nokia C30", "Nokia C21 Plus"
+      ],
+      "X series": ["Nokia X30 5G", "Nokia XR20"],
+      "Earlier Nokia": [
+        "Nokia 8.1", "Nokia 7.2", "Nokia 7 Plus", "Nokia 6.1 Plus",
+        "Nokia 6.1", "Nokia 5.4", "Nokia 5.3", "Nokia 5.1 Plus",
+        "Nokia 3.4", "Nokia 2.4"
+      ]
+    }
+  },
+  {
+    "slug": "other",
+    "name": "Other brand",
+    "tag": "Any other brand",
+    "series": {
+      "Micromax": [
+        "Micromax In Note 2", "Micromax In 2b", "Micromax In 2c", "Micromax In Note 1",
+        "Micromax In 1", "Micromax In 1b"
+      ],
+      "Sony": [
+        "Sony Xperia 1 VIII", "Sony Xperia 10 VIII", "Sony Xperia 1 VII", "Sony Xperia 10 VII",
+        "Sony Xperia 1 VI", "Sony Xperia 10 VI", "Sony Xperia 1 V", "Sony Xperia 5 V"
+      ],
+      "LG": [
+        "LG Wing", "LG Velvet", "LG G8X ThinQ", "LG G7 ThinQ",
+        "LG G6"
+      ],
+      "Huawei": [
+        "Huawei P30 Pro", "Huawei P30 Lite", "Huawei Mate 20 Pro", "Huawei P20 Pro",
+        "Huawei Nova 3i"
+      ]
+    }
+  }
+]

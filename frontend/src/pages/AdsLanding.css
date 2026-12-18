@@ -1,0 +1,115 @@
+.ads-header { position: sticky; top: 0; z-index: 40; background: white; border-bottom: 1px solid var(--line); }
+.ads-header .mm-container, .ads-end .mm-container, .ads-help {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.ads-header .mm-container { height: 70px; }
+.ads-header .mm-btn-primary { padding: 11px 26px; }
+.ads-page { --space: clamp(44px, 5vw, 76px); }
+.ads-page h2 { font: 650 clamp(30px, 3vw, 44px)/1.1 var(--display); }
+.ads-page h2 span, .ads-hero h1 span { color: var(--violet); }
+.ads-hero {
+  background: linear-gradient(110deg, #faf9ff, #e8e4fb 60%);
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.ads-hero .mm-container { padding-block: clamp(54px, 5vw, 82px) clamp(88px, 8vw, 130px); }
+.ads-hero img {
+  position: absolute; right: 0; top: 0; z-index: -1; height: 100%; width: 67%;
+  object-fit: cover; object-position: 69% 38%;
+  mask-image: linear-gradient(90deg, transparent, black 34%);
+}
+.ads-eta, .ads-actions, .ads-end p { display: flex; gap: 9px; align-items: center; }
+.ads-eta { font-weight: 700; color: #4326c4; }
+.ads-hero h1 { font: 700 clamp(42px, 5.15vw, 82px)/1.04 var(--display); letter-spacing: -.05em; margin: 18px 0; }
+.ads-hero p { max-width: min(34vw, 446px); font-size: clamp(16px, 1.45vw, 21px); line-height: 1.45; color: #46405c; }
+.ads-actions { margin-top: 30px; gap: clamp(16px, 2vw, 32px); }
+.ads-actions .mm-btn-primary { padding: 17px 30px; font-size: 18px; box-shadow: 0 8px 20px #4020d428; }
+.ads-benefits {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -24px;
+  min-height: 96px; padding: 18px 0; border-radius: 20px; color: white;
+  background: linear-gradient(110deg, #4429cc, #6747ff 58%, #4931dd); box-shadow: 0 12px 32px #2810821a;
+}
+.ads-benefits li {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding-inline: 12px; font: 550 clamp(15px, 1.34vw, 20px)/1.2 var(--display);
+}
+.ads-benefits li + li { border-left: 1px solid #ffffff47; }
+.ads-benefits svg { width: 32px; height: 32px; color: #a5ffde; flex: none; }
+.ads-choose, .ads-standard .mm-container {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 7%; align-items: center; padding-block: var(--space);
+}
+.ads-choose > img { border-radius: 22px; width: 100%; }
+.ads-choose p { margin-top: 10px; color: #555166; font-size: 18px; }
+.ads-issues { margin-block: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ads-issues a {
+  background: var(--soft); border-radius: 16px; border: 1px solid #e7e4fa;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  gap: 12px; text-align: center; font-weight: 650; font-size: clamp(13px, 1.12vw, 17px);
+  min-height: clamp(98px, 8.4vw, 132px); line-height: 1.18; padding: 8px 4px;
+  transition: border-color .18s, background .18s;
+}
+.ads-issues svg { width: 34px; height: 34px; color: var(--violet); stroke-width: 1.7; }
+.ads-issues a:hover, .ads-issues a:focus-visible { border-color: var(--violet); background: #eeeaff; }
+.ads-help { justify-content: flex-start; flex-wrap: wrap; }
+.ads-standard { background: linear-gradient(#f4f2ff, var(--soft)); }
+.ads-standard .mm-container { grid-template-columns: 1fr 1.25fr; padding-bottom: 0; }
+.ads-standard h2 { margin-bottom: 18px; }
+.ads-standard [data-state] button { font-size: 18px; font-weight: 650; }
+.ads-standard [role=region] { font-size: 16px; color: #504d62; }
+.ads-device { display: grid; place-items: center; background: radial-gradient(closest-side, #d6ceff, transparent); }
+.ads-device img { width: min(92%, 420px); filter: drop-shadow(0 18px 18px #301f8426); }
+.ads-page .home-title h2 { font-size: clamp(26px, 2.5vw, 36px); }
+.ads-end { color: white; padding-block: 40px; background: linear-gradient(115deg, #4123c3, #684aff); }
+.ads-end p { margin-top: 12px; }
+.ads-end .mm-btn-primary { color: var(--violet); background: white; }
+.ads-end .mm-btn-primary:hover { background: var(--soft); }
+.ads-price-dialog {
+  width: min(94vw, 1020px); max-width: none; max-height: 85dvh; overflow-y: auto; padding: 0;
+  border-radius: 20px; background: var(--soft);
+}
+.ads-price-dialog .price-lookup { margin: 0; border: 0; }
+.ads-price-dialog .price-lookup h2 { padding-right: 25px; }
+
+@media (max-width: 1050px) {
+  .ads-hero img { width: 62%; object-position: 69% center; mask-image: linear-gradient(90deg,transparent,black 30%); }
+  .ads-hero .mm-container { padding-block: 42px 84px; }
+  .ads-actions .mm-btn-primary { font-size: 16px; padding: 14px 20px; }
+  .ads-benefits li { flex-direction: column; text-align: center; gap: 7px; }
+  .ads-choose, .ads-standard .mm-container { gap: 4%; }
+  .ads-issues { gap: 8px; margin-block: 18px; }
+  .ads-help { font-size: 14px; gap: 6px; }
+}
+@media (max-width: 760px) {
+  .ads-header .mm-container { height: 60px; }
+  .ads-header .mm-btn-primary { font-size: 14px; padding: 10px 17px; }
+  .ads-page { --space: 34px; }
+  .ads-hero { text-align: center; background: #f6f5fd; }
+  .ads-hero .mm-container { padding: 22px 0 0; }
+  .ads-eta, .ads-actions { justify-content: center; font-size: 14px; }
+  .ads-hero h1 { font-size: clamp(36px, 9.5vw, 56px); margin: 12px 0; }
+  .ads-hero p { max-width: 365px; margin: auto; font-size: 15px; }
+  .ads-actions { margin-top: 18px; }
+  .ads-actions .mm-btn-primary { padding: 13px 16px; font-size: 15px; }
+  .ads-hero img {
+    position: static; width: 100%; height: min(67vw, 370px); object-position: 90% 35%;
+    mask-image: linear-gradient(transparent,black 13%); margin-top: 5px;
+  }
+  .ads-benefits { margin-top: 10px; padding: 12px 0; border-radius: 15px; min-height: 0; }
+  .ads-benefits li { font-size: clamp(11px, 3vw, 14px); padding-inline: 4px; }
+  .ads-benefits svg { width: 24px; height: 24px; }
+  .ads-choose, .ads-standard .mm-container { grid-template-columns: 1fr; gap: 24px; }
+  .ads-choose p { font-size: 15px; }
+  .ads-issues a { min-height: 84px; font-size: 12px; gap: 7px; border-radius: 12px; }
+  .ads-issues svg { width: 26px; height: 26px; }
+  .ads-choose > img { width: min(100%, 430px); justify-self: center; }
+  .ads-device img { width: 190px; }
+  .ads-standard [data-state] button { font-size: 16px; }
+  .ads-page .reviews { padding-top: var(--space); }
+  .ads-end .mm-container { flex-direction: column; text-align: center; gap: 22px; }
+  .ads-end p { justify-content: center; }
+}
+@media (max-width: 480px) and (max-height: 790px) {
+  .ads-hero .mm-container { padding-top: 16px; }
+  .ads-hero h1 { margin: 8px 0; }
+  .ads-actions { margin-top: 12px; }
+  .ads-hero img { height: min(60vw, 245px); }
+}

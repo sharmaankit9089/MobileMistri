@@ -1,1 +1,110 @@
-/* Legacy CRA template overrides — kept blank so index.css is the single source of truth */
+/* Shared layout and controls */
+:root {
+  --violet: var(--mm-navy);
+  --ink: #16152c;
+  --muted-ink: #67657a;
+  --soft: #f6f5ff;
+  --line: #e5e3f1;
+  --display: "Outfit Variable", sans-serif;
+  --contact-bar-height: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+html { scroll-padding-top: 96px; scroll-padding-bottom: var(--contact-bar-height); }
+body { color: var(--ink); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 3px solid #967eff; outline-offset: 3px; }
+.mm-container { width: min(88%, 1240px); margin-inline: auto; }
+.mm-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--violet); }
+.mm-link:hover { text-decoration: underline; }
+.mm-modal { width: min(92vw, 510px); max-height: 90dvh; overflow-y: auto; border-radius: 22px; gap: 14px; }
+.mm-modal h2 { font: 700 26px/1.2 var(--display); margin-right: 16px; }
+.mm-modal p { color: var(--muted-ink); line-height: 1.5; }
+.mm-search, .mm-field input, .mm-field select, .mm-field textarea {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  padding: 12px 15px; min-height: 48px; border-radius: 12px;
+  background: #fff; border: 1px solid #d9d6e8; font-size: 16px; font-weight: 500;
+}
+.mm-search:focus-within, .mm-field :is(input,select,textarea):focus {
+  border-color: var(--violet); box-shadow: 0 0 0 3px #5939ec17; outline: none;
+}
+.mm-search input { outline: none; flex: 1; min-width: 0; background: transparent; }
+.mm-search svg { flex-shrink: 0; color: var(--muted-ink); }
+.mm-field { display: grid; align-content: start; gap: 6px; font-size: 14px; font-weight: 650; min-width: 0; }
+.mm-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 5px;
+  border-radius: 12px; border: 1px solid var(--line); background: white;
+  font-weight: 600; text-align: left; padding: 12px 15px;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.mm-option:hover, .mm-option[aria-pressed=true] { color: var(--violet); border-color: var(--violet); background: var(--soft); }
+.mm-btn-primary, .mm-btn-secondary { justify-content: center; line-height: 1.3; text-align: center; }
+.mm-btn-primary svg, .mm-btn-secondary svg { flex-shrink: 0; }
+.mm-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font: 800 29px/1 var(--display); letter-spacing: -.055em; }
+.mm-logo span span { color: var(--violet); }
+.mm-logo.is-dark, .mm-logo.is-dark span { color: white; }
+.site-header { z-index: 40; position: sticky; top: 0; background: #fff; border-bottom: 1px solid #1e15500d; }
+.site-header .mm-container { height: 80px; }
+.location { padding-left: 23px; margin-left: 24px; border-left: 1px solid #dedee9; }
+.location strong, .location span { display: flex; align-items: center; gap: 4px; }
+.location strong { color: var(--violet); font: 750 18px/1.2 var(--display); letter-spacing: -.024em; }
+.location span { font-weight: 600; margin-top: 3px; font-size: 14px; }
+.desktop-links { margin-left: auto; display: flex; gap: clamp(20px,2.5vw,40px); align-items: center; }
+.desktop-links a { font-size: 16px; font-weight: 600; position: relative; padding-block: 8px; }
+.desktop-links a.active, .desktop-links a:hover { color: var(--violet); }
+.desktop-links a.active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--violet); border-radius: 5px; }
+.header-quote { font-weight: 700; color: var(--violet); background: #f0edff; padding: 11px 19px; border-radius: 11px; margin-left: 2.5vw; }
+.header-quote:hover, .menu-toggle:hover { background: #e5dfff; }
+.menu-toggle { margin-left: 14px; display: grid; width: 38px; height: 40px; place-items: center; border-radius: 9px; }
+.emi-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; font-size: 13.5px; background: #adf8d7; color: #152b30; font-weight: 500; }
+.emi-banner b { font-weight: 800; }
+.contact-bar {
+  position: fixed; inset: auto 0 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: var(--contact-bar-height); color: white;
+  font-size: 16px; font-weight: 700;
+}
+.contact-bar a {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: background-color .15s;
+}
+.contact-bar a:focus-visible { outline-color: white; outline-offset: -4px; }
+.contact-bar svg { width: 1.3em; height: 1.3em; }
+.contact-whatsapp { background: #25d366; }
+.contact-whatsapp:hover { background: #1da851; }
+.contact-call { background: #002fa7; }
+.contact-call:hover { background: #00227a; }
+@media(max-width: 1190px) {
+  .mm-container { width: 92%; }
+  .header-quote { display: none; }
+  .menu-toggle { margin-left: 28px; }
+}
+@media(max-width: 950px) {
+  .desktop-links { display: none; }
+  .header-quote { display: block; margin-left: auto; }
+  .menu-toggle { margin-left: 12px; }
+  .site-header .mm-container { height: 70px; }
+}
+@media(max-width: 760px) {
+  :root { --contact-bar-height: calc(46px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-top: 78px; }
+  .site-header .mm-container { height: 68px; }
+  .mm-logo { font-size: clamp(19px, 5.3vw, 26px); gap: 6px; }
+  .mm-logo img { width: clamp(29px, 8vw, 36px); }
+  .location { padding-left: 3vw; margin-left: 3vw; }
+  .location strong { font-size: 14px; }
+  .location span { font-size: 12px; gap: 2px; }
+  .location svg { width: 12px; }
+  .header-quote { display: none; }
+  .menu-toggle { margin-left: auto; }
+  .emi-banner { gap: 5px; padding: 7px 0; font-size: clamp(10px,2.9vw,13px); }
+  .contact-bar { font-size: clamp(13px, 3.5vw, 14px); }
+  .contact-bar a { gap: 7px; }
+  .mm-btn-primary, .mm-btn-secondary { padding-inline: 18px; }
+}
+@media(max-width: 420px) {
+  .contact-call span { display: none; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

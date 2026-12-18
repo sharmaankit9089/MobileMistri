@@ -6,6 +6,7 @@ import EnquirySheet from "../components/EnquirySheet";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { ShieldCheck, BadgeIndianRupee, Clock4, MapPin, ArrowRight, Wrench } from "lucide-react";
 import { parseSpintax } from "../lib/spintax";
+import { OTHER_MODEL } from "../lib/contentData";
 import { slugify } from "../lib/slugify";
 import { BRAND_SEO_DATA, BRAND_ARTICLE_SPINTAX } from "../lib/seoContent";
 
@@ -13,17 +14,17 @@ export default function BrandPage() {
   const { brand } = useParams();
   const { content } = useContent();
   const b = content?.brands?.find((x) => x.slug === brand);
-  
+
   const brandSeoRaw = b ? (BRAND_SEO_DATA[b.slug] || {}) : {};
   const seed = `${brand}-only`;
-  
-  const brandSeo = { 
-    ...brandSeoRaw, 
+
+  const brandSeo = {
+    ...brandSeoRaw,
     premium_messaging: parseSpintax(brandSeoRaw.premium_messaging, seed),
     faq_a: parseSpintax(brandSeoRaw.faq_a, seed),
     common_heading: parseSpintax(brandSeoRaw.common_heading, seed)
   };
-  
+
   const articleHtml = b ? parseSpintax(BRAND_ARTICLE_SPINTAX, seed).replaceAll("[BRAND]", b.name) : "";
 
   useSEO({
@@ -98,17 +99,17 @@ export default function BrandPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-zinc-50 to-blue-50/40">
-        <div className="absolute top-1/4 -right-20 w-96 h-96 rounded-full bg-[#002FA7]/5 blur-3xl" />
+        <div className="absolute top-1/4 -right-20 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="inline-flex items-center gap-2 bg-[#EEF2FF] border border-[#002FA7]/20 text-[#002FA7] text-xs font-semibold px-4 py-2 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-[var(--soft)] border border-primary/20 text-primary text-xs font-semibold px-4 py-2 rounded-full mb-6">
             Brand repair
           </div>
           <div className="flex items-center gap-4">
-            <div className="h-14 w-14 rounded-xl bg-[#EEF2FF] flex items-center justify-center">
-              <BrandIcon slug={b.slug} className="h-7 w-7 text-[#002FA7]" />
+            <div className="h-14 w-14 rounded-xl bg-[var(--soft)] flex items-center justify-center">
+              <BrandIcon slug={b.slug} className="h-7 w-7 text-primary" />
             </div>
             <h1 className="font-display text-4xl md:text-6xl text-zinc-900 leading-tight">
-              {b.name} repair at your <span className="text-[#002FA7]">doorstep</span>
+              {b.name} repair at your <span className="text-primary">doorstep</span>
             </h1>
           </div>
           <p className="mt-5 text-zinc-500 max-w-2xl text-lg">
@@ -118,9 +119,8 @@ export default function BrandPage() {
             <EnquirySheet
               trigger={<button className="mm-btn-primary" data-testid="brand-get-quote">{brandSeo.cta || `Get ${b.name} quote`} <ArrowRight className="h-4 w-4" /></button>}
               defaultValues={{ brand: b.slug }}
-              source={`brand-${b.slug}`}
             />
-            <Link to="/book" className="mm-btn-secondary">
+            <Link to={`/book?brand=${b.slug}`} className="mm-btn-secondary">
               Book step-by-step
             </Link>
           </div>
@@ -149,7 +149,7 @@ export default function BrandPage() {
           <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold" style={{ color: "var(--mm-navy)" }}>{brandSeo.common_heading || `Common ${b.name} Issues We Fix`}</h2>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {brandSeo.issues.map((issue, i) => (
-              <div key={i} className="mm-card p-5 border-l-4 border-l-[#002FA7]">
+              <div key={i} className="mm-card p-5 border-l-4 border-l-primary">
                 <Wrench className="h-5 w-5 text-slate-400 mb-3" />
                 <div className="font-semibold text-[color:var(--mm-navy)]">{issue}</div>
               </div>
@@ -160,16 +160,15 @@ export default function BrandPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="label-kicker">Models we service</div>
-        <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold" style={{ color: "var(--mm-navy)" }}>All {b.name} models ({b.models.length})</h2>
+        <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold" style={{ color: "var(--mm-navy)" }}>{b.name} models ({b.models.length})</h2>
         <div className="mt-6 flex flex-wrap gap-2">
-          {b.models.map((m) => {
-            if (m === "Other model (specify)") {
+          {[...b.models, OTHER_MODEL].map((m) => {
+            if (m === OTHER_MODEL) {
               return (
                 <EnquirySheet
                   key={m}
                   trigger={<button className="mm-chip" data-testid={`brand-model-chip-${m}`}>{m}</button>}
                   defaultValues={{ brand: b.slug, model: m }}
-                  source={`brand-${b.slug}-model`}
                 />
               );
             }

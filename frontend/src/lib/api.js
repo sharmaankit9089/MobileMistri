@@ -1,8 +1,8 @@
 import axios from "axios";
 
-export const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-export const api = axios.create({
+const api = axios.create({
   baseURL: API_BASE,
   headers: { "Content-Type": "application/json" },
 });
@@ -13,12 +13,6 @@ api.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
-
-export const fetchContent = () => Promise.resolve({});
-export const submitEnquiry = (payload) => 
-  Promise.resolve({ id: "ENQ" + Math.random().toString(36).substr(2, 6).toUpperCase(), ...payload });
-export const submitBooking = (payload) => 
-  Promise.resolve({ id: "BKG" + Math.random().toString(36).substr(2, 6).toUpperCase(), ...payload });
 
 export const adminLogin = (email, password) =>
   api.post("/admin/login", { email, password }).then((r) => r.data);

@@ -1,6 +1,9 @@
 import { useContent } from "../lib/content";
 import { Link } from "react-router-dom";
 import { useSEO } from "../lib/useSEO";
+import PriceLookup from "../components/PriceLookup";
+import { offerSchema, priceLabel, startingPrice } from "../lib/pricing";
+import DeviceLinks from "../components/DeviceLinks";
 import EnquirySheet from "../components/EnquirySheet";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { Wrench, BatteryCharging, Smartphone, Plug, Square, Droplets, Camera, Cpu, Stethoscope, Cpu as Microchip } from "lucide-react";
@@ -32,12 +35,7 @@ export default function Services() {
         "description": s.desc,
         "provider": { "@type": "LocalBusiness", "name": "MobileMistri" },
         "areaServed": "IN",
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "INR",
-          "price": s.price_from,
-          "availability": "https://schema.org/InStock"
-        }
+        "offers": offerSchema(startingPrice(s.slug))
       }
     }))
   };
@@ -51,30 +49,32 @@ export default function Services() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }} />
       <Breadcrumbs items={breadcrumbs} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="label-kicker">Services</div>
         <h1 className="mt-2 font-display text-4xl md:text-6xl font-semibold" style={{ color: "var(--mm-navy)" }}>
           Everything we fix, on-site.
         </h1>
         <p className="mt-4 text-slate-600 max-w-2xl">Hardware, software, liquid damage — MobileMistri handles it all with a 6–12 month service warranty.</p>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <PriceLookup />
+        <div className="mt-8"><DeviceLinks /></div>
+        <h2 className="mt-12 font-display text-3xl">Phone repair services</h2>
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {content.services.map((s) => {
+            const price = startingPrice(s.slug);
             const Icon = ICONS[s.icon] || Wrench;
             return (
               <div key={s.slug} className="mm-card p-8" data-testid={`svc-${s.slug}`}>
-                <div className="h-12 w-12 rounded-xl flex items-center justify-center" style={{ background: "rgba(255,90,0,0.1)" }}>
+                <div className="h-12 w-12 rounded-xl flex items-center justify-center" style={{ background: "var(--soft)" }}>
                   <Icon className="h-6 w-6 text-[color:var(--mm-orange)]" />
                 </div>
                 <div className="mt-5 font-display text-xl font-semibold" style={{ color: "var(--mm-navy)" }}>{s.name}</div>
                 <p className="text-sm text-slate-600 mt-2">{s.desc}</p>
+                {price && <p className="text-primary font-semibold mt-3">{priceLabel(price)}</p>}
                 <div className="mt-5 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-[color:var(--mm-navy)]">
-                    Transparent pricing
-                  </span>
+                  <Link className="mm-link text-sm" to={`/book?service=${s.slug}`}>Book repair</Link>
                   <EnquirySheet
                     trigger={<button className="text-sm font-semibold text-[color:var(--mm-orange)]" data-testid={`svc-quote-${s.slug}`}>Get quote →</button>}
                     defaultValues={{ issue: s.name }}
-                    source={`service-${s.slug}`}
                   />
                 </div>
               </div>
@@ -92,7 +92,7 @@ export default function Services() {
               At MobileMistri, we pride ourselves on offering a full spectrum of hardware and software mobile repair services. While a shattered smartphone screen or a degraded phone battery are the most common issues our customers face, our technicians are also expertly trained in complex micro-soldering and motherboard-level cell phone repairing. Whether your mobile device has suffered severe water damage or simply has a loose charging port, our robust mobile diagnostic process ensures we pinpoint the exact fault without unnecessary part replacements.
             </p>
             <p className="text-zinc-600 mb-4">
-              Quality is paramount to our mobile service model. We exclusively stock premium, OEM-grade spare parts for all major cell phone brands. Unlike unverified local phone repair shops, we never compromise on the integrity of your device. Every mobile screen replacement restores your smartphone's original touch sensitivity and color accuracy, and every cell phone battery replacement ensures maximum health capacity without overheating risks.
+              Quality is paramount to our mobile service model. We explain the OEM and compatible options available for your model before you choose a part. Unlike unverified local phone repair shops, we never compromise on the integrity of your device. Every mobile screen replacement restores your smartphone's original touch sensitivity and color accuracy, and every cell phone battery replacement ensures maximum health capacity without overheating risks.
             </p>
             <h3 className="text-2xl font-display text-zinc-900 mt-8 mb-4">Why Professional Smartphone Diagnosis Matters</h3>
             <p className="text-zinc-600 mb-4">

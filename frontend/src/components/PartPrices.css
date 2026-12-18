@@ -1,0 +1,46 @@
+.price-lookup {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(14px, 2.5vw, 32px);
+  margin-top: 30px;
+}
+.price-lookup h2 { font: 650 clamp(23px, 3vw, 31px)/1.2 var(--display); margin-bottom: 18px; }
+.price-lookup p, .part-prices p { font-size: 14px; color: #535066; margin-top: 14px; }
+.part-prices {
+  text-align: left;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.part-prices h3 { font: 650 18px/1.25 var(--display); color: var(--ink); }
+.part-prices p { margin: 5px 0 12px; }
+.part-prices ul { margin-top: 8px; }
+.part-prices li { break-inside: avoid; }
+.part-prices li > :is(div,button) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  color: #45425b;
+  font-size: 14px;
+}
+.part-prices strong {
+  margin-left: auto;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.part-prices li > button { padding: 11px; border: 1px solid var(--line); margin-top: 6px; border-radius: 10px; }
+.part-prices button:is(:hover,[aria-pressed=true]) { border-color: var(--violet); color: var(--violet); background: var(--soft); }
+.part-prices svg { flex-shrink: 0; }
+.price-lookup .part-prices ul, .model-rates .part-prices ul { columns: 3 285px; column-gap: 36px; }
+@media (max-width: 480px) {
+  .part-prices { padding: 13px; }
+  .part-prices li > :is(div,button) { font-size: 13px; }
+}

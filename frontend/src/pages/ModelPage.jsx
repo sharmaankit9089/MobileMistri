@@ -2,18 +2,29 @@ import { useParams, Link } from "react-router-dom";
 import { useContent } from "../lib/content";
 import { useSEO } from "../lib/useSEO";
 import Breadcrumbs from "../components/Breadcrumbs";
+import PartPrices from "../components/PartPrices";
+import { offerSchema, priceFor, priceLabel, formatPrice } from "../lib/pricing";
 import EnquirySheet from "../components/EnquirySheet";
-import { 
-  ShieldCheck, Clock4, BadgeIndianRupee, MapPin, Wrench, Smartphone, 
-  BatteryCharging, Plug, ChevronRight, CheckCircle2, AlertTriangle, 
-  Cpu, Camera, Zap, Wifi, HardDrive, Check
+import {
+  ShieldCheck, Clock4, BadgeIndianRupee, Smartphone,
+  BatteryCharging, ChevronRight, CheckCircle2, AlertTriangle,
+  Cpu, Camera, Zap, Wifi, HardDrive
 } from "lucide-react";
 import { slugify } from "../lib/slugify";
 import { parseSpintax } from "../lib/spintax";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 
+// Keep previously shared repair links working after correcting model names.
+const legacyModels = {
+  "iphone-17-air": "iphone-air",
+  "redmi-14c": "redmi-14c-5g",
+  "oppo-reno-13-pro": "oppo-reno13-pro-5g",
+  "oppo-f29-pro": "oppo-f29-pro-5g",
+};
+
 export default function ModelPage() {
-  const { city, model: modelSlug, repairSlug } = useParams();
+  const { city, model, repairSlug } = useParams();
+  const modelSlug = legacyModels[model] || model;
   const { content } = useContent();
 
   let foundModelName = "";
@@ -35,15 +46,15 @@ export default function ModelPage() {
   const repairName = foundService ? foundService.name : "Repair";
   const repairNameLower = foundService ? foundService.name.toLowerCase() : "repair";
 
-  const pageTitle = c 
+  const pageTitle = c
     ? `${foundModelName} ${repairName} in ${c.name} | Doorstep Service | MobileMistri`
     : `${foundModelName} ${repairName} at Doorstep | MobileMistri`;
-    
+
   const pageDesc = c
     ? `Book expert ${foundModelName} ${repairNameLower} in ${c.name}. ${foundService ? foundService.desc : "Genuine parts & warranty at your doorstep in 90 mins."}`
     : `Expert ${foundModelName} ${repairNameLower} at your doorstep. Get 6-12 months warranty on ${foundBrand?.name || ''} parts.`;
-    
-  const canonical = c 
+
+  const canonical = c
     ? `https://www.mobilemistri.com/${modelSlug}/${repairSlug || 'repair'}/${c.slug}`
     : `https://www.mobilemistri.com/${modelSlug}/${repairSlug || 'repair'}`;
 
@@ -93,6 +104,7 @@ export default function ModelPage() {
     { label: repairName, path: canonical, current: true }
   ];
 
+  const price = priceFor(foundModelName, foundService?.slug);
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -101,12 +113,7 @@ export default function ModelPage() {
     "provider": { "@type": "LocalBusiness", "name": "MobileMistri", "url": "https://www.mobilemistri.com/" },
     "areaServed": c ? c.name : "India",
     "brand": { "@type": "Brand", "name": foundBrand.name },
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "INR",
-      "price": foundService?.price_from || 799,
-      "availability": "https://schema.org/InStock"
-    }
+    "offers": offerSchema(price)
   };
 
   return (
@@ -120,36 +127,45 @@ export default function ModelPage() {
       <section className="bg-gradient-to-br from-white via-zinc-50 to-blue-50/40 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center lg:text-left flex flex-col lg:flex-row items-center gap-12">
           <div className="flex-1">
-            <div className="inline-flex items-center gap-2 bg-[#EEF2FF] border border-[#002FA7]/20 text-[#002FA7] text-xs font-semibold px-4 py-2 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 bg-[var(--soft)] border border-primary/20 text-primary text-xs font-semibold px-4 py-2 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block animate-pulse" />
               {c ? `${c.region} · ${c.name}` : "Available PAN India"}
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-zinc-900 mb-6 leading-tight">
-              {foundModelName} <span className="text-[#002FA7]">{repairName}</span> <br/> 
+              {foundModelName} <span className="text-primary">{repairName}</span> <br/>
               {locString}.
             </h1>
             <p className="text-lg text-zinc-600 mb-8 max-w-2xl">
-              Expert doorstep {foundModelName} {repairNameLower} across {c ? c.name : 'your city'}. Genuine {foundBrand.name} parts, up to 365 days warranty, technician arrives within 90 minutes.
+              Expert doorstep {foundModelName} {repairNameLower} across {c ? c.name : 'your city'}. We’ll confirm parts availability, the price and your visit time before the repair.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row items-center lg:items-start gap-6">
               <div>
-                <p className="text-xs text-slate-500 uppercase font-semibold tracking-wider mb-1">Starting from</p>
-                <p className="text-3xl font-display font-bold text-zinc-900">₹{foundService?.price_from || 799}</p>
+                <p className="text-xs text-slate-500 uppercase font-semibold tracking-wider mb-1">{price?.from ? "Starting from" : "Repair price"}</p>
+                <p className="text-3xl font-display font-bold text-zinc-900">{price?.paise ? formatPrice(price.paise) : priceLabel(price)}</p>
               </div>
-              <EnquirySheet 
+              <EnquirySheet
                 trigger={<button className="mm-btn-primary px-8 h-12 text-lg">Book {c ? `in ${c.name}` : 'Repair'}</button>}
-                defaultValues={{ brand: foundBrand.slug, model: foundModelName, city: c?.slug, issue: foundService?.name || "" }}
-                source={`model-hero-${modelSlug}`}
+                defaultValues={{ brand: foundBrand.slug, model: foundModelName, city: c?.name || "", issue: foundService?.name || "" }}
               />
             </div>
+            {!isGeneric && <PartPrices model={foundModelName} service={repairSlug} />}
+            {repairSlug === "screen-replacement" && (
+              <PartPrices model={foundModelName} service="screen-glass" title="Glass only · touch and display working" />
+            )}
           </div>
           <div className="hidden lg:flex flex-1 justify-center relative">
             <div className="absolute inset-0 bg-blue-100/50 rounded-full blur-3xl -z-10 w-3/4 h-3/4 m-auto"></div>
-            <img src="/assets/hero-repair.webp" alt={`${foundModelName} repair`} className="max-w-md w-full object-contain drop-shadow-2xl" onError={(e) => e.target.style.display='none'} />
+            <img src="/images/repair.webp" alt={`${foundModelName} repair`} className="max-w-md w-full object-contain drop-shadow-2xl" onError={(e) => e.target.style.display='none'} />
           </div>
         </div>
       </section>
+
+      {isGeneric && (
+        <div className="mm-container model-rates">
+          <PartPrices model={foundModelName} title={foundModelName + " part prices"} />
+        </div>
+      )}
 
       {/* DETAILED SPECS */}
       <section className="py-24 bg-white">
@@ -186,7 +202,7 @@ export default function ModelPage() {
               {parseSpintax(`Your ${foundBrand.name} flagship demands {precision engineering|expert care}. We {deploy strict ESD protocols|follow strict guidelines} and utilize {specialized heating plates|advanced tools} and precision drivers to access your device. The entire ${repairNameLower} is executed {transparently|openly} right before your eyes in 30-45 minutes, ensuring {zero risk of data harvesting|your data is completely secure} or component swapping.`, seed)}
             </p>
             <p>
-              {parseSpintax(`Experience {industry-leading|top-tier} ${foundModelName} diagnostics and repair starting at just ₹${foundService?.price_from || 799}. Every hardware intervention is {validated|checked} through post-repair diagnostic software and is {reinforced by|backed by} an {ironclad|reliable} 6-12 month replacement warranty. We don't just fix phones; we {restore them to factory-grade tolerances|make them like new}.`, seed)}
+              Your technician will confirm the part, service charges and warranty for your {foundModelName} before starting the repair.
             </p>
             <p>
               {parseSpintax(`Modern mobile architectures utilize {IP68-rated adhesive gaskets|strong water-resistant seals} and microscopic flex cables. {Uncertified repairs|Local shops} often destroy these seals or short out motherboards. Our engineers specialize in ${foundBrand.name}'s {proprietary internal schematics|internal designs}, {guaranteeing that|ensuring} your ${foundModelName} is restored with {surgical precision|expert care}.`, seed)}
@@ -210,7 +226,7 @@ export default function ModelPage() {
                   parseSpintax(`Digital warranty {activated|issued} & payment {processed|collected} only after complete validation.`, seed)
                 ].map((step, i) => (
                   <div key={i} className="flex items-start">
-                    <div className="flex-shrink-0 w-10 h-10 bg-blue-50 text-[#002FA7] font-display font-semibold flex items-center justify-center rounded-full mr-4 border border-blue-100">
+                    <div className="flex-shrink-0 w-10 h-10 bg-blue-50 text-primary font-display font-semibold flex items-center justify-center rounded-full mr-4 border border-blue-100">
                       0{i + 1}
                     </div>
                     <div className="pt-1.5 text-lg font-medium text-zinc-700">{step}</div>
@@ -287,7 +303,7 @@ export default function ModelPage() {
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, i) => (
               <AccordionItem key={i} value={`item-${i}`}>
-                <AccordionTrigger className="text-left font-medium text-zinc-800 hover:text-[#002FA7] text-lg">{faq.q}</AccordionTrigger>
+                <AccordionTrigger className="text-left font-medium text-zinc-800 hover:text-primary text-lg">{faq.q}</AccordionTrigger>
                 <AccordionContent className="text-zinc-600 text-base leading-relaxed pb-4">{faq.a}</AccordionContent>
               </AccordionItem>
             ))}
@@ -302,19 +318,19 @@ export default function ModelPage() {
             <h2 className="font-display text-2xl text-zinc-900 mb-8">Other {foundModelName} repairs {locString}.</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {content.services.filter(s => s.slug !== repairSlug).slice(0, 6).map((s, i) => (
-                <Link key={i} to={`/${modelSlug}/${s.slug}${c ? '/' + c.slug : ''}`} className="bg-white border border-slate-200 p-6 rounded-xl hover:border-[#002FA7]/30 transition-colors flex items-center justify-between group">
+                <Link key={i} to={`/${modelSlug}/${s.slug}${c ? '/' + c.slug : ''}`} className="bg-white border border-slate-200 p-6 rounded-xl hover:border-primary/30 transition-colors flex items-center justify-between group">
                   <div>
                     <div className="font-semibold text-zinc-900 mb-1">{foundModelName} {s.name} {c ? `in ${c.name}` : ''}</div>
-                    <div className="text-sm text-slate-500">Starting ₹{s.price_from || 799}</div>
+                    <div className="text-sm text-slate-500">{priceLabel(priceFor(foundModelName, s.slug))}</div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-[#002FA7] transition-colors" />
+                  <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-primary transition-colors" />
                 </Link>
               ))}
             </div>
           </div>
         </section>
       )}
-      
+
       {/* SERVICEABLE LOCATIONS */}
       {content?.cities && (
         <section className="py-20">

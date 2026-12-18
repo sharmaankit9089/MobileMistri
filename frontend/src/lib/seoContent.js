@@ -130,7 +130,7 @@ export const BRAND_ARTICLE_SPINTAX = `
   </div>
   
   <div>
-    <p>{Experience the fastest [BRAND] device repair service available.|Get the most reliable [BRAND] repair at your doorstep.} {Available from just ₹799, our service is highly cost-effective and backed by a comprehensive warranty.|With transparent rate-cards starting at ₹799, our repairs are affordable and come with a 6-12 month warranty.} {Wherever you are, we bring the service center to you, providing ultimate convenience.|Why go to a store when the store can come to you?}</p>
+    <p>{Experience the fastest [BRAND] device repair service available.|Get the most reliable [BRAND] repair at your doorstep.} Choose your model to see part prices. We confirm the final quote before starting the repair. {Wherever you are, we bring the service center to you, providing ultimate convenience.|Why go to a store when the store can come to you?}</p>
   </div>
   
   <div>
@@ -147,30 +147,6 @@ export const BRAND_ARTICLE_SPINTAX = `
       <li>Pay only after repair</li>
       <li>Free re-repair within warranty period</li>
     </ul>
-  </div>
-</div>
-`;
-
-export const MODEL_ARTICLE_SPINTAX = `
-<div class="prose prose-slate max-w-none text-sm md:text-base text-slate-600 space-y-6">
-  <div>
-    <h3 class="text-xl font-semibold text-slate-800 mb-2">Expert [MODEL] [REPAIR_TYPE] [LOCATION]</h3>
-    <p>{Are you dealing with a broken [MODEL]?|If your [MODEL] is malfunctioning, you need an expert fast.|The [MODEL] is a premium device that requires professional care when damaged.} {Whether it is a shattered display, a fast-draining battery, or water damage|From screen replacements to charging port repairs}, {our certified doorstep technicians can fix it|we offer instant on-site repairs} {in just 60-90 minutes|while you wait}.</p>
-  </div>
-  
-  <div>
-    <h3 class="text-lg font-semibold text-slate-800 mb-2">[MODEL] Screen Replacement</h3>
-    <p>{The beautiful display of the [MODEL] is fragile.|A cracked screen on your [MODEL] can ruin your experience.} {We replace [MODEL] screens using only OEM-grade, precision-tested panels.|Our technicians use 100% genuine-grade display units to ensure your original color accuracy and touch sensitivity are preserved.} {The entire screen replacement process is completed right in front of you for maximum data security.|We repair the screen at your doorstep, so you never have to leave your phone at a repair shop.}</p>
-  </div>
-  
-  <div>
-    <h3 class="text-lg font-semibold text-slate-800 mb-2">[MODEL] Battery & Charging Issues</h3>
-    <p>{Is your [MODEL] battery draining too fast?|Struggling to get your [MODEL] to hold a charge?} {We provide instant battery replacements using fresh, high-capacity cells that restore your device's original standby time.|Our doorstep battery replacement service brings your device back to 100% health safely and securely.} {If your device is not charging at all, our technicians can also clean or replace the charging port on the spot.|We also fix charging port and overheating issues with professional diagnostic tools.}</p>
-  </div>
-
-  <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 mt-8">
-    <h3 class="text-lg font-semibold text-blue-900 mb-2">Book Your [MODEL] [REPAIR_TYPE] Today</h3>
-    <p class="text-blue-800 mb-4">{Don't let a broken [MODEL] slow you down.|Get your [MODEL] fixed today without stepping out of your house.} {Our transparent pricing model ensures you pay exactly what you are quoted.|With no hidden fees and a strict "No Fix, No Fee" policy, you have nothing to lose.} {Every [MODEL] repair is backed by our comprehensive 6 to 12-month service warranty.|Enjoy complete peace of mind with our industry-leading post-repair warranty.}</p>
   </div>
 </div>
 `;
