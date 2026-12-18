@@ -102,7 +102,7 @@ function RepairForm() {
   const [details, setDetails] = useState(() => ({ date: visitOptions()[0].date, slot: "", name: "", phone: "", pincode: "" }));
   const update = fields => setDetails(old => ({ ...old, ...fields }));
   const model = choice.model.trim();
-  const priceModel = choice.custom ? "" : model;
+  const priceModel = choice.custom ? devices[choice.device] : model;
   const selected = priceSummary(priceModel, issues, parts);
   const valid = [
     !!model,
@@ -221,7 +221,7 @@ function RepairForm() {
                 </Fragment>
               ))}
             </div>
-            <p className="text-sm text-slate-600 mb-4">Prices are per part or service. We’ll confirm your total before starting work.</p>
+            <p className="text-sm text-slate-600 mb-4">{choice.device === "phone" ? "Prices are per part or service. We’ll confirm your total before starting work." : "We’ll send your repair quote on WhatsApp before confirming the visit."}</p>
             <label className="mm-field">Tell us more {issues.includes("Something else") ? "(required)" : "(optional)"}
               <textarea value={notes} onChange={e => setNotes(e.target.value)} maxLength={400} placeholder="Describe what happens when you use your device." />
             </label>
@@ -246,7 +246,7 @@ export default function Book() {
   const { search } = useLocation();
   useSEO({
     title: "Book a Doorstep Repair | MobileMistri",
-    description: "Search your phone or iPad model, choose the repair and request a doorstep visit.",
+    description: "Search your phone, iPad or MacBook model, choose the repair and request a doorstep visit.",
     canonical: "https://www.mobilemistri.com/book",
   });
   return <RepairForm key={search} />;

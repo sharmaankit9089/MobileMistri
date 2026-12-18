@@ -99,9 +99,9 @@ function Spotlight() {
             <img loading="lazy" src={`/images/${image}.webp`} alt="" />
             <div>
               <h3>{title}</h3>
-              <p className="text-sm font-semibold mt-2">{priceLabel(startingPrice(service, device))}</p>
+              {device === "phone" && <p className="text-sm font-semibold mt-2">{priceLabel(startingPrice(service, device))}</p>}
             </div>
-            <span>Book now <ArrowUpRight size={15} /></span>
+            <span>{device === "phone" ? "Book now" : "Get quote"} <ArrowUpRight size={15} /></span>
           </Link>
         ))}
       </div>
@@ -189,7 +189,7 @@ export default function Home() {
   const { content } = useContent();
   useSEO({
     title: "MobileMistri | Doorstep Mobile Repair in 11 Indian Cities",
-    description: "Book doorstep phone or iPad repair with MobileMistri. Choose your device, repair and preferred visit time.",
+    description: "Book doorstep phone, iPad or MacBook repair with MobileMistri. Choose your device, repair and preferred visit time.",
     canonical: "https://www.mobilemistri.com/",
   });
 

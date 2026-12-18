@@ -16,10 +16,14 @@ test("each phone service has a bookable issue", () => {
   }
 });
 
-test("the catalogue and booking options cover only phones and iPads", () => {
-  expect(Object.keys(devices).sort()).toEqual(["ipad", "phone"]);
+test("the catalogue and booking options cover phones, iPads and MacBooks", () => {
+  expect(Object.keys(devices).sort()).toEqual(["ipad", "macbook", "phone"]);
   expect(new Set(models.map(item => item.device))).toEqual(new Set(Object.keys(devices)));
-  expect(findModels("MacBook")).toEqual([]);
+  expect(findModels("MacBook Air M2")[0].device).toBe("macbook");
+  expect(findModels("MacBook Pro 14 M4")[0].model).toBe("MacBook Pro 14-inch (M4 series)");
+  expect(issuesFor("macbook")).toContain("Keyboard not working");
+  expect(issuesFor("macbook")).not.toContain("Back glass broken");
+  expect(findModels("A2436")[0].device).toBe("ipad");
 });
 
 test("every phone has a unique repair link and can be selected by brand and series", () => {

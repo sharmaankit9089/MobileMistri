@@ -34,7 +34,7 @@ const serviceRates = new Map(SERVICES.filter(s => s.price_from != null)
   .map(s => [s.slug, s.price_from * 100]));
 
 export function priceFor(model, service, selected) {
-  if (!service) return null;
+  if (!service || /^(iPad|MacBook)\b/i.test(model)) return null;
   const options = partOptions(model, service);
   const part = selected && options.find(option => option.name === selected);
   if (part) return { ...part, from: false };
@@ -59,15 +59,14 @@ export function offerSchema(price) {
 
 const minimums = new Map();
 for (const model of pricedModels) {
-  const device = model.startsWith("iPad") ? "ipad" : "phone";
   for (const [key, variants] of Object.entries(rates[model])) {
-    const id = device + "/" + key;
-    minimums.set(id, Math.min(minimums.get(id) ?? Infinity, ...Object.values(variants)));
+    minimums.set(key, Math.min(minimums.get(key) ?? Infinity, ...Object.values(variants)));
   }
 }
 
 export function startingPrice(service, device = "phone") {
-  const minimum = Math.min(...partsFor(service).map(key => minimums.get(device + "/" + key) ?? Infinity));
+  if (device !== "phone") return null;
+  const minimum = Math.min(...partsFor(service).map(key => minimums.get(key) ?? Infinity));
   return Number.isFinite(minimum) ? { paise: discountedPaise(minimum), from: true } : priceFor("", service);
 }
 

@@ -7,7 +7,7 @@ import { EMAIL, PHONE, PHONE_LABEL, whatsapp } from "../lib/guest";
 import "./Footer.css";
 
 const groups = [
-  ["Services", [["/book", "Book a repair"], ["/book?device=ipad", "iPad repair"], ["/services", "All services"]]],
+  ["Services", [["/book", "Book a repair"], ["/book?device=ipad", "iPad repair"], ["/book?device=macbook", "MacBook repair"], ["/services", "All services"]]],
   ["Company", [["/about", "About us"], ["/blogs", "Repair guides"], ["/cities", "Service areas"]]],
   ["Support", [["/contact-us", "Contact us"], ["/warranty-policy", "Warranty policy"], ["/faq", "FAQs"]]],
 ];

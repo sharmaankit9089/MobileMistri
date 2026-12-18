@@ -1,24 +1,32 @@
 import { BRANDS, SERVICE_ISSUES } from "./contentData";
-import { partOptions, pricedModels } from "./pricing";
+import { partOptions } from "./pricing";
+import ipadModels from "./ipadModels.json";
 
-export const devices = { phone: "Phone", ipad: "iPad" };
+export const devices = { phone: "Phone", ipad: "iPad", macbook: "MacBook" };
+export const quoteDevices = Object.entries(devices).filter(([key]) => key !== "phone");
+export const deviceForBrand = brand => Object.hasOwn(devices, brand) ? brand : "phone";
 export const spotlight = [
   { device: "phone", title: "Phone screen replacement", service: "screen-replacement", image: "cracked" },
   { device: "ipad", title: "iPad battery replacement", service: "battery-replacement", image: "ipad" },
   { device: "phone", title: "Screen guard installation", service: "screen-guard", image: "phone" },
 ];
 
-const ipadModels = [
-  ...pricedModels.filter(model => model.startsWith("iPad")),
-  "iPad Air A2898 (M2)",
-  "iPad Pro 13-inch", "iPad Pro 12.9-inch", "iPad Pro 11-inch", "iPad Pro 10.5-inch",
-  "iPad Air 13-inch", "iPad Air 11-inch", "iPad Air 10.9-inch", "iPad mini",
-  "iPad 11-inch", "iPad 10th generation", "iPad 9th generation", "iPad 8th generation",
+const macbookModels = [
+  "MacBook Air 13-inch", "MacBook Air 15-inch", "MacBook Pro 14-inch", "MacBook Pro 16-inch",
+  "MacBook Pro 13-inch", "MacBook Neo", "MacBook Air 11-inch", "MacBook Pro 15-inch",
+  "MacBook Pro 17-inch", "MacBook 12-inch",
+  ...["M5", "M4", "M3", "M2", "M1"].flatMap(chip => [
+    "MacBook Air 13-inch (" + chip + ")",
+    ...(["M1", "M2"].includes(chip) ? ["MacBook Pro 13-inch (" + chip + ")"] : []),
+    ...(chip === "M1" ? [] : ["MacBook Air 15-inch (" + chip + ")"]),
+    "MacBook Pro 14-inch (" + chip + " series)", "MacBook Pro 16-inch (" + chip + " series)",
+  ]),
 ];
 
 export const models = [
   ...BRANDS.flatMap(brand => brand.models
     .map(model => ({ device: "phone", brand: brand.slug, model }))),
+  ...macbookModels.map(model => ({ device: "macbook", brand: "apple", model })),
   ...ipadModels.map(model => ({ device: "ipad", brand: "apple", model })),
 ];
 
@@ -30,16 +38,22 @@ for (const brand of BRANDS) {
 }
 
 export function getSeries(model) {
-  return phoneSeries.get(model) || model.match(/^iPad (Air|Pro|mini)/)?.[0] || model.split(" ")[0];
+  return phoneSeries.get(model) || model.match(/^(?:iPad (?:Air|Pro|mini)|MacBook (?:Air|Pro|Neo))/)?.[0] || model.split(" ")[0];
 }
 
 const modelSpecific = new Set(["screen-glass", "wireless-charging", "buttons", "sensors", "vibration", "hinge", "sim-slot"]);
 
 export function issuesFor(device, model) {
+  if (device === "macbook") return [
+    SERVICE_ISSUES["screen-replacement"], SERVICE_ISSUES["battery-replacement"], SERVICE_ISSUES["charging-port"],
+    "Keyboard not working", "Trackpad not working", "Overheating or fan noise", "Hinge damage",
+    SERVICE_ISSUES["water-damage"], SERVICE_ISSUES["speaker-mic-camera"], SERVICE_ISSUES.camera,
+    "macOS or startup issue", SERVICE_ISSUES["logic-board"], SERVICE_ISSUES.diagnostics, "Won't turn on", "Something else",
+  ];
   const issues = Object.entries(SERVICE_ISSUES)
     .filter(([key]) => {
-      const needsMatch = modelSpecific.has(key) || (key === "back-glass" && device === "ipad");
-      return !needsMatch || partOptions(model, key).length > 0;
+      if (device === "ipad") return !["wireless-charging", "hinge"].includes(key);
+      return !modelSpecific.has(key) || partOptions(model, key).length > 0;
     })
     .map(([, label]) => label);
   issues.push("Won't turn on");
@@ -51,6 +65,10 @@ const normalise = text => text.toLowerCase().replace(/\+/g, "plus").replace(/[\s
 
 function searchNames({ brand, model }) {
   const names = [model];
+  if (model.startsWith("MacBook")) {
+    const short = model.replace("-inch", "").replace(" series", "");
+    names.push(short, short.replace(/ \d+ /, " "), short.replace("MacBook Air", "MBA").replace("MacBook Pro", "MBP"));
+  }
   if (brand === "samsung") names.push("Samsung " + model, model.replace(/^Galaxy /, "Samsung "));
   if (brand === "apple") names.push("Apple " + model, model.replace(/^iPhone /, "Apple "));
   if (model === "iPhone Air") names.push("iPhone 17 Air");

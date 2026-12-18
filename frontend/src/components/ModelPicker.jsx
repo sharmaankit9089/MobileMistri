@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Search, Smartphone, Tablet, X } from "lucide-react";
+import { Laptop, Search, Smartphone, Tablet, X } from "lucide-react";
 import { BRANDS } from "../lib/contentData";
 import { devices, models, getSeries, findModels } from "../lib/repairs";
 import BrandIcon from "./BrandIcon";
 
-const icons = { phone: Smartphone, ipad: Tablet };
+const icons = { phone: Smartphone, ipad: Tablet, macbook: Laptop };
 const popularBrands = BRANDS.slice(0, 9);
 
 function ModelPicture({ item }) {
@@ -49,7 +49,8 @@ export default function ModelPicker({ selection, onSelect, initialSearch }) {
           onChange={e => { setQuery(e.target.value); setAll(false); onSelect({ ...selection, model: "", custom: false }); }} />
         {query && <button aria-label="Clear search" onClick={() => filter(device, brand)}><X size={19} /></button>}
       </div>
-      {device === "ipad" && !search && <p className="mt-3 text-sm text-slate-600">For exact prices, search the model number on the back of your iPad, e.g. A2436.</p>}
+      {device === "ipad" && !search && <p className="mt-3 text-sm text-slate-600">For a quote, search the model number on the back of your iPad, e.g. A2436.</p>}
+      {device === "macbook" && !search && <p className="mt-3 text-sm text-slate-600">For a quote, choose your MacBook model. Find it under Apple menu → About This Mac.</p>}
       {!search && <>
         <div className="device-tabs">
           {Object.entries(devices).map(([key, name]) => {

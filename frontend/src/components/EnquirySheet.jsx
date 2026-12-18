@@ -8,8 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { toast } from "sonner";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { whatsapp } from "../lib/guest";
-import { OTHER_MODEL } from "../lib/contentData";
-import { devices, issuesFor, models } from "../lib/repairs";
+import { OTHER_MODEL, SERVICE_ISSUES } from "../lib/contentData";
+import { devices, deviceForBrand, issuesFor, models, quoteDevices } from "../lib/repairs";
 import PartPrices from "./PartPrices";
 import { priceFor, priceLabel, priceSummary, partOptions } from "../lib/pricing";
 import { useContent } from "../lib/content";
@@ -22,18 +22,21 @@ export default function EnquirySheet({ trigger, defaultValues = {} }) {
     ...defaultValues, city: defaultValues.city || city?.name || "",
   };
   const [form, setForm] = useState(initial);
-  const device = form.brand === "ipad" ? "ipad" : "phone";
+  const device = deviceForBrand(form.brand);
+  const priceModel = device === "phone" ? form.model : devices[device];
   const selectedBrand = content.brands.find(b => b.slug === form.brand);
   const options = device === "phone" ? selectedBrand?.models || [] :
     models.filter(m => m.device === device).map(m => m.model);
   const issues = issuesFor(device, form.model);
-  if (defaultValues.issue && !issues.includes(defaultValues.issue)) issues.push(defaultValues.issue);
+  if (device === "phone" && defaultValues.issue && !issues.includes(defaultValues.issue)) issues.push(defaultValues.issue);
 
   const update = (k) => (v) => setForm((f) => ({ ...f, [k]: typeof v === "object" ? v.target.value : v }));
 
   function changeBrand(brand) {
-    const type = brand === "ipad" ? "ipad" : "phone";
-    const issue = issuesFor(type).includes(form.issue) || form.issue === defaultValues.issue ? form.issue : "";
+    const type = deviceForBrand(brand);
+    const service = content.services.find(s => s.name === form.issue);
+    const candidate = service ? SERVICE_ISSUES[service.slug] : form.issue;
+    const issue = issuesFor(type).includes(candidate) ? candidate : "";
     setForm({ ...form, brand, issue, part: "", model: "", custom_model: "" });
   }
 
@@ -61,7 +64,7 @@ export default function EnquirySheet({ trigger, defaultValues = {} }) {
       "Hi MobileMistri, I'd like a repair quote.",
       form.name.trim(), form.phone, form.city,
       selectedBrand?.name || (form.brand && devices[device]), model,
-      form.issue && priceSummary(form.model, [form.issue], { [form.issue]: form.part }), form.message,
+      form.issue && priceSummary(priceModel, [form.issue], { [form.issue]: form.part }), form.message,
     ].filter(Boolean).join("\n");
     window.open(whatsapp(text), "_blank", "noopener,noreferrer");
   };
@@ -111,7 +114,9 @@ export default function EnquirySheet({ trigger, defaultValues = {} }) {
                 <Select value={form.brand} onValueChange={changeBrand}>
                   <SelectTrigger data-testid="enquiry-brand-select"><SelectValue placeholder="Pick brand" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ipad">iPad</SelectItem>
+                    {quoteDevices.map(([slug, name]) => (
+                      <SelectItem key={slug} value={slug} data-testid={`enquiry-brand-opt-${slug}`}>{name}</SelectItem>
+                    ))}
                     {content.brands.map((b) => (
                       <SelectItem key={b.slug} value={b.slug} data-testid={`enquiry-brand-opt-${b.slug}`}>{b.name}</SelectItem>
                     ))}
@@ -147,10 +152,10 @@ export default function EnquirySheet({ trigger, defaultValues = {} }) {
                 </SelectContent>
               </Select>
             </div>
-            {form.model && form.issue && (partOptions(form.model, form.issue).length ? (
-              <PartPrices model={form.model} service={form.issue} selected={form.part} onPick={update("part")} />
+            {form.model && form.issue && (partOptions(priceModel, form.issue).length ? (
+              <PartPrices model={priceModel} service={form.issue} selected={form.part} onPick={update("part")} />
             ) : (
-              <p className="text-sm font-semibold text-primary">{priceLabel(priceFor(form.model, form.issue))}</p>
+              <p className="text-sm font-semibold text-primary">{priceLabel(priceFor(priceModel, form.issue))}</p>
             ))}
             <div>
               <Label htmlFor="enq-msg">Anything else? (optional)</Label>

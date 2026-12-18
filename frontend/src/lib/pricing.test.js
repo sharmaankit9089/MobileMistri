@@ -1,6 +1,6 @@
 import { SERVICE_ISSUES } from "./contentData";
 import reference from "./partRates.json";
-import { findModels, issuesFor } from "./repairs";
+import { findModels, issuesFor, models } from "./repairs";
 import {
   formatPrice, offerSchema, partOptions, priceFor, priceLabel,
   priceSummary, pricedModels, startingPrice,
@@ -37,7 +37,6 @@ test("display grades, glass and guards are priced independently", () => {
   expect(priceLabel(priceFor("iPhone 13", "screen-glass"))).toBe("₹2,699.10");
   expect(priceLabel(priceFor("iPhone 13", "screen-guard"))).toBe("From ₹269.10");
   expect(offerSchema(priceFor("iPhone 13", screen)).lowPrice).toBe(4769.1);
-  expect(priceFor("iPad Pro 12.9 (6th Gen) A2436", screen)).toEqual({ paise: 2519910, from: false });
   expect(priceFor("OnePlus 13", screen).paise).toBe(360000);
   expect(formatPrice(360000)).toBe("₹3,600.00");
 });
@@ -64,5 +63,20 @@ test("missing models and unpriced parts have no numeric offer, diagnostics stay 
   expect(priceLabel(priceFor("", "diagnostics"))).toBe("Free");
   expect(offerSchema(priceFor("", "diagnostics")).price).toBe(0);
   expect(priceFor("iPhone 13", "water-damage").paise).toBe(199900);
-  expect(startingPrice("battery-replacement", "ipad").paise).toBe(359910);
+
+});
+
+test.each(["ipad", "macbook"])("%s repairs always need a quote", device => {
+  const catalogue = models.filter(item => item.device === device);
+  expect(catalogue.length).toBeGreaterThan(0);
+  for (const { model } of catalogue) {
+    expect(pricedModels).not.toContain(model);
+    expect(partOptions(model)).toEqual([]);
+    const issues = issuesFor(device, model);
+    expect(issues.every(issue => priceLabel(priceFor(model, issue)) === "Get quote")).toBe(true);
+    expect(priceSummary(model, issues)).not.toMatch(/₹|Free/);
+  }
+  for (const service of Object.keys(SERVICE_ISSUES)) {
+    expect(startingPrice(service, device)).toBeNull();
+  }
 });

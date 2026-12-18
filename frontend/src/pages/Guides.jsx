@@ -6,7 +6,7 @@ import { useSEO } from "../lib/useSEO";
 const guides = [
   {
     label: "Before your visit", title: "How do I find my device model?", image: "phone",
-    text: "On an iPhone or iPad, open Settings, then General and About. Look for Model Name. On Android, search Settings for About phone. If the device won’t start, check the box or your invoice. We only need the model name to start a quote.",
+    text: "On an iPhone or iPad, open Settings, then General and About. Look for Model Name. On a MacBook, choose About This Mac from the Apple menu. On Android, search Settings for About phone. If the device won’t start, check the box or your invoice. We only need the model name to start a quote.",
   },
   {
     label: "Screen repairs", title: "Is it the glass or the display?", image: "cracked",

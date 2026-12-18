@@ -58,8 +58,9 @@
 .device-links a { text-align: center; background: linear-gradient(#f8f8ff 10%,#f0efff 49%,#d0c9ff); height: clamp(176px,16vw,235px); border: 1px solid #e2e0f2; border-radius: 19px; overflow: hidden; }
 .device-links span { display: inline-flex; align-items: center; gap: 6px; font: 600 clamp(20px,1.75vw,26px)/1.2 var(--display); letter-spacing: -.02em; margin-top: 4%; }
 .device-links span svg { color: var(--violet); }
-.device-links img { width: 34%; margin: 2.5% auto 0; transition: scale .25s; }
-.device-links a:nth-child(2) img { width: 42%; }
+.device-links img { width: 49%; margin: 2.5% auto 0; transition: scale .25s; }
+.device-links [data-device=ipad] img { width: 58%; }
+.device-links [data-device=macbook] img { width: 64%; margin-top: 6%; }
 .promise { order: 1; color: white; background: radial-gradient(ellipse at 25% 210%, #6844e9, transparent 70%),linear-gradient(110deg, #130a46, #241071); }
 .promise .mm-container { display: grid; grid-template-columns: 1.25fr repeat(4,1fr); align-items: center; padding-block: 38px; }
 .promise h2 { color: #ffe4a9; text-transform: uppercase; transform: skew(-10deg); font-size: clamp(28px,3.4vw,52px); font-weight: 850; line-height: 1; }
@@ -118,8 +119,9 @@
   .device-links { gap: 10px; }
   .device-links a { height: 22vw; border-radius: 13px; }
   .device-links span { font-size: 16px; margin-top: 5%; }
-  .device-links img { width: 42%; margin-top: 4%; }
-  .device-links a:nth-child(2) img { width: 50%; }
+  .device-links img { width: 64%; margin-top: 4%; }
+  .device-links [data-device=ipad] img { width: 75%; }
+  .device-links [data-device=macbook] img { width: 88%; margin-top: 9%; }
   .promise { order: 0; }
   .promise .mm-container { padding-block: 24px; grid-template-columns: 1.3fr repeat(3,1fr); }
   .promise .mm-container div:last-child { display: none; }
