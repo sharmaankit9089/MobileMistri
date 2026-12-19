@@ -1,5 +1,16 @@
 # www.mobilemistri.com — robots.txt
 
+# Block heavy AI crawlers / scrapers (preserving CDN quota)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+# Default rules for search engines (Google, Bing, etc.)
 User-agent: *
 Allow: /
 
