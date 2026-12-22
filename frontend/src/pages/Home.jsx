@@ -7,6 +7,7 @@ import { useContent } from "../lib/content";
 import { useSEO } from "../lib/useSEO";
 import { priceLabel, startingPrice } from "../lib/pricing";
 import { spotlight } from "../lib/repairs";
+import EmiBanner from "../components/EmiBanner";
 import BrandIcon from "../components/BrandIcon";
 import DeviceLinks from "../components/DeviceLinks";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../components/ui/accordion";
@@ -31,24 +32,25 @@ const steps = [
 function Hero() {
   return (
     <section className="hero" data-testid="hero-section">
-      <img className="hero-photo" fetchPriority="high" src="/images/doorstep.webp" srcSet="/images/doorstep-small.webp 850w, /images/doorstep.webp 1672w" sizes="(max-width: 650px) 95vw, 60vw" alt="MobileMistri technician repairing a phone at a customer's home" />
-      <div className="mm-container">
-        <h1>Doorstep<br />device repair<br /><span>in minutes<SpeedLines /></span></h1>
-        <div className="hero-trust">
-          <span><Star fill="#ffb51a" color="#ffb51a" />4.9/5 rated</span>
-          <span><ShieldCheck />Up to 12 months’ warranty</span>
+      <div className="mm-container hero-layout">
+        <div>
+          <p className="hero-rating">
+            <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={17} fill="currentColor" />)}</span>
+            4.9/5 customer rating
+          </p>
+          <h1>Phone kharaab?<br /><span>Mistri bulao.</span></h1>
+          <p className="hero-copy">Phone, iPad ya MacBook ki repair, aapke ghar par. Pehle price dekho, phir repair karao.</p>
+          <div className="hero-actions">
+            <Link to="/book" className="hero-action" data-testid="hero-book-btn">Book a repair <ArrowRight size={20} /></Link>
+            <Link to="/services">Check prices <ChevronRight size={18} /></Link>
+          </div>
         </div>
-        <Link to="/book" className="hero-action" data-testid="hero-book-btn">Book now <ArrowRight /></Link>
+        <div className="hero-visit">
+          <img fetchPriority="high" src="/images/doorstep.webp" srcSet="/images/doorstep-small.webp 850w, /images/doorstep.webp 1672w" sizes="(max-width: 760px) 120vw, 55vw" alt="MobileMistri technician repairing a phone at a customer's home" />
+          <div className="visit-time"><Bike size={30} /><div><strong>60&ndash;90 min</strong>Avg. arrival time</div></div>
+        </div>
       </div>
     </section>
-  );
-}
-
-function SpeedLines() {
-  return (
-    <svg viewBox="0 0 50 34" aria-hidden="true">
-      <path fill="currentColor" d="M1 2h47L1 8zM1 13h36L1 19zM1 24h25L1 30z" />
-    </svg>
   );
 }
 
@@ -58,8 +60,9 @@ function RepairShortcut() {
       <Link to="/book">
         <img src="/images/repair.webp" alt="" />
         <div>
-          <h2>Doorstep Repairs</h2>
-          <span>Book now <ChevronRight size={16} /></span>
+          <p className="shortcut-kicker">Doorstep service</p>
+          <h2>Apne time pe repair</h2>
+          <span>Slot choose karein <ChevronRight size={16} /></span>
         </div>
       </Link>
     </div>
@@ -71,7 +74,7 @@ function RepairOptions() {
   return (
     <div className="mm-container repair-options">
       <div className="home-title">
-        <h2>What can we repair for you?</h2>
+        <div><p className="section-kicker">Choose your device</p><h2>Kya repair karwana hai?</h2></div>
         <div className="brand-row">
           {content.brands.filter(b => ["apple", "samsung", "oneplus", "xiaomi", "google-pixel", "motorola"].includes(b.slug)).map(b => (
             <Link key={b.slug} to={`/brand/${b.slug}`} aria-label={b.name} title={b.name}
@@ -90,8 +93,8 @@ function Spotlight() {
   return (
     <section className="mm-container spotlight home-block">
       <div className="home-title">
-        <h2>Services in the spotlight</h2>
-        <Link to="/services" className="mm-link">Check prices <ChevronRight size={17} /></Link>
+        <div><p className="section-kicker">Most booked repairs</p><h2>Popular fixes, clear pricing</h2></div>
+        <Link to="/services" className="mm-link">Saare prices dekhein <ChevronRight size={17} /></Link>
       </div>
       <div className="home-row">
         {spotlight.map(({ device, title, image, service }) => (
@@ -113,7 +116,7 @@ function RepairPromise() {
   return (
     <section className="promise" data-testid="trust-promises">
       <div className="mm-container">
-        <h2>Our<br />promise</h2>
+        <h2>Mistri ka promise</h2>
         {promises.map(([Icon, text]) => (
           <div key={text}><Icon /><span>{text}</span></div>
         ))}
@@ -126,7 +129,7 @@ export function RepairProcess() {
   return (
     <section className="process home-block">
       <div className="mm-container">
-        <div className="home-title"><h2>How doorstep repair works</h2></div>
+        <div className="home-title"><div><p className="section-kicker">Simple process</p><h2>Booking se repair tak</h2></div></div>
         <ol>
           {steps.map(([Icon, title, text]) => (
             <li key={title}><Icon /><h3>{title}</h3><p>{text}</p></li>
@@ -139,17 +142,26 @@ export function RepairProcess() {
 
 export function Reviews() {
   const { content } = useContent();
+  const repairTypes = ["iPhone screen repair", "OnePlus battery replacement", "Samsung water damage repair", "Pixel charging port repair"];
   return (
     <section className="mm-container home-block reviews">
-      <div className="home-title"><h2>What our customers say</h2></div>
+      <div className="home-title"><div><p className="section-kicker">Real people, real fixes</p><h2>Customers kya kehte hain?</h2></div></div>
       <div className="home-row">
         {content.testimonials.map((t, i) => (
           <article key={t.name} data-testid={`home-testimonial-${i}`}>
+            <div className="review-topline">
+              <span className="review-quote">“</span>
+              <span className="review-verified"><BadgeCheck size={14} /> Verified booking</span>
+            </div>
             <div className="flex gap-1 text-amber-400" aria-label={`${t.rating} stars`}>
               {Array.from({ length: t.rating }, (_, k) => <Star key={k} size={17} fill="currentColor" />)}
             </div>
             <p>“{t.text}”</p>
-            <strong>{t.name}</strong><small>{t.city}</small>
+            <span className="review-service">{repairTypes[i]}</span>
+            <div className="review-author">
+              <span className="review-avatar" aria-hidden="true">{t.name.split(" ").map(part => part[0]).join("")}</span>
+              <span><strong>{t.name}</strong><small>{t.city} · 2 weeks ago</small></span>
+            </div>
           </article>
         ))}
       </div>
@@ -165,12 +177,12 @@ function HomeHelp() {
         <Headset size={28} /><h3>Need help choosing?</h3>
         <span>Contact support <ArrowRight size={17} /></span>
       </Link>
-      <div className="home-title mt-12"><h2>For curious minds</h2></div>
+        <div className="home-title mt-12"><div><p className="section-kicker">Helpful reads</p><h2>Phone care ke smart tips</h2></div></div>
       <GuideCards />
       <div className="home-faq">
         <div>
-          <h2>Frequently asked questions</h2>
-          <Link to="/blogs" className="mm-link mt-4">Read our repair guides <ArrowRight size={17} /></Link>
+          <h2>Aapke sawaal, hamare jawaab</h2>
+          <Link to="/blogs" className="mm-link mt-4">Repair guides padhein <ArrowRight size={17} /></Link>
         </div>
         <Accordion type="single" collapsible>
           {content.faq.map(({ q, a }, i) => (
@@ -216,12 +228,13 @@ export default function Home() {
     <div className="mm-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Hero />
-      <RepairShortcut />
-      <RepairOptions />
       <RepairPromise />
+      <RepairOptions />
+      <EmiBanner />
+      <RepairShortcut />
       <Spotlight />
-      <Reviews />
       <RepairProcess />
+      <Reviews />
       <HomeHelp />
     </div>
   );

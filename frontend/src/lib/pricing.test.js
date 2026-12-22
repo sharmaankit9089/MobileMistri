@@ -6,7 +6,7 @@ import {
   priceSummary, pricedModels, startingPrice,
 } from "./pricing";
 
-test("every reference part has a model, a bookable issue and exactly 10% off", () => {
+test("every reference part has a model, a bookable issue and the correct part discount", () => {
   expect(pricedModels.length).toBeGreaterThan(0);
   for (const model of pricedModels) {
     const device = findModels(model)[0];
@@ -20,7 +20,10 @@ test("every reference part has a model, a bookable issue and exactly 10% off", (
       const prices = Object.fromEntries(partOptions(model, issue).map(p => [p.name, p.paise]));
       for (const [name, rupees] of Object.entries(variants)) {
         expect(Number.isSafeInteger(rupees) && rupees > 0).toBe(true);
-        expect(prices[name]).toBe(rupees * 100 - rupees * 10);
+        const expected = name.startsWith("OEM")
+          ? Math.round(rupees * 90 * 92 / 100)
+          : rupees * 100 - rupees * 10;
+        expect(prices[name]).toBe(expected);
       }
     }
   }
@@ -31,7 +34,7 @@ test("display grades, glass and guards are priced independently", () => {
   expect(partOptions("iPhone 13", screen)).toEqual([
     { name: "Compatible display", paise: 476910 },
     { name: "OLED display", paise: 845910 },
-    { name: "OEM display", paise: 1057410 },
+      { name: "OEM display", paise: 972817 },
   ]);
   expect(priceLabel(priceFor("iPhone 13", screen))).toBe("From ₹4,769.10");
   expect(priceLabel(priceFor("iPhone 13", "screen-glass"))).toBe("₹2,699.10");

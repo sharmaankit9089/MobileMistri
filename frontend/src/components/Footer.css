@@ -2,7 +2,7 @@
   --divider: #ddd6ff26;
   padding: 46px 0 calc(28px + var(--contact-bar-height));
   color: #d6d3eb;
-  background: radial-gradient(ellipse at 0 0, #302361 0, transparent 55%), #15122c;
+  background: radial-gradient(ellipse at 0 0, #482577 0, transparent 55%), var(--plum);
   font-size: 15px;
 }
 .mm-footer a { width: fit-content; }
@@ -53,7 +53,7 @@
 }
 .footer-directory summary::-webkit-details-marker { display: none; }
 .footer-directory summary span { margin-left: auto; font-size: 14px; font-weight: 500; color: #c4bedc; }
-.footer-directory svg { color: #b9aaff; }
+.footer-directory svg { color: var(--sun); }
 .footer-directory summary:hover :is(span, svg) { color: white; }
 .footer-chevron { transition: transform .18s; }
 .footer-directory[open] .footer-chevron { transform: rotate(180deg); }

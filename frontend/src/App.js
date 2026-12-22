@@ -10,7 +10,7 @@ import Home from "./pages/Home";
 import AdsLanding from "./pages/AdsLanding";
 import RequireAdmin from "./components/RequireAdmin";
 import FloatingActions from "./components/FloatingActions";
-import EmiBanner from "./components/EmiBanner";
+
 
 import Services from "./pages/Services";
 import Cities from "./pages/Cities";
@@ -35,11 +35,9 @@ function ScrollToTop() {
 }
 
 function Shell({ children, plain = false }) {
-  const { pathname } = useLocation();
   return (
     <>
       {!plain && <Header />}
-      {pathname === "/" && <EmiBanner />}
       <main className="min-h-[60vh]">
         {children}
       </main>

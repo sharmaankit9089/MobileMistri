@@ -1,10 +1,10 @@
 /* Shared layout and controls */
 :root {
   --violet: var(--mm-navy);
-  --ink: #16152c;
-  --muted-ink: #67657a;
-  --soft: #f6f5ff;
-  --line: #e5e3f1;
+  --ink: var(--mm-text);
+  --muted-ink: #686274;
+  --soft: #f6f2fc;
+  --line: #eae5ef;
   --display: "Outfit Variable", sans-serif;
   --contact-bar-height: calc(48px + env(safe-area-inset-bottom, 0px));
 }
@@ -45,20 +45,19 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .mm-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font: 800 29px/1 var(--display); letter-spacing: -.055em; }
 .mm-logo span span { color: var(--violet); }
 .mm-logo.is-dark, .mm-logo.is-dark span { color: white; }
-.site-header { z-index: 40; position: sticky; top: 0; background: #fff; border-bottom: 1px solid #1e15500d; }
+.site-header { z-index: 40; position: sticky; top: 0; background: #fffdf8ef; backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .site-header .mm-container { height: 80px; }
-.location { padding-left: 23px; margin-left: 24px; border-left: 1px solid #dedee9; }
-.location strong, .location span { display: flex; align-items: center; gap: 4px; }
-.location strong { color: var(--violet); font: 750 18px/1.2 var(--display); letter-spacing: -.024em; }
-.location span { font-weight: 600; margin-top: 3px; font-size: 14px; }
+.location { display: flex; align-items: center; gap: 5px; margin-left: 22px; padding: 9px 14px; border-radius: 30px; color: var(--violet); background: var(--soft); font-weight: 700; font-size: 14px; }
+.location:hover { background: #ede5fc; }
 .desktop-links { margin-left: auto; display: flex; gap: clamp(20px,2.5vw,40px); align-items: center; }
 .desktop-links a { font-size: 16px; font-weight: 600; position: relative; padding-block: 8px; }
 .desktop-links a.active, .desktop-links a:hover { color: var(--violet); }
 .desktop-links a.active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--violet); border-radius: 5px; }
-.header-quote { font-weight: 700; color: var(--violet); background: #f0edff; padding: 11px 19px; border-radius: 11px; margin-left: 2.5vw; }
-.header-quote:hover, .menu-toggle:hover { background: #e5dfff; }
+.header-quote { font-weight: 700; color: white; background: var(--plum); padding: 11px 22px; border-radius: 99px; margin-left: 2.5vw; }
+.header-quote:hover { background: var(--violet); }
+.menu-toggle:hover { background: var(--soft); }
 .menu-toggle { margin-left: 14px; display: grid; width: 38px; height: 40px; place-items: center; border-radius: 9px; }
-.emi-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; font-size: 13.5px; background: #adf8d7; color: #152b30; font-weight: 500; }
+.emi-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; font-size: 13.5px; background: #fff0c6; color: var(--plum); font-weight: 500; }
 .emi-banner b { font-weight: 800; }
 .contact-bar {
   position: fixed; inset: auto 0 0; z-index: 40;
@@ -73,10 +72,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 }
 .contact-bar a:focus-visible { outline-color: white; outline-offset: -4px; }
 .contact-bar svg { width: 1.3em; height: 1.3em; }
-.contact-whatsapp { background: #25d366; }
-.contact-whatsapp:hover { background: #1da851; }
-.contact-call { background: #002fa7; }
-.contact-call:hover { background: #00227a; }
+.contact-whatsapp { background: #137956; }
+.contact-whatsapp:hover { background: #0e6144; }
+.contact-call { background: var(--plum); }
+.contact-call:hover { background: var(--violet); }
 @media(max-width: 1190px) {
   .mm-container { width: 92%; }
   .header-quote { display: none; }
@@ -94,9 +93,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .site-header .mm-container { height: 68px; }
   .mm-logo { font-size: clamp(19px, 5.3vw, 26px); gap: 6px; }
   .mm-logo img { width: clamp(29px, 8vw, 36px); }
-  .location { padding-left: 3vw; margin-left: 3vw; }
-  .location strong { font-size: 14px; }
-  .location span { font-size: 12px; gap: 2px; }
+  .location { padding: 8px; margin-left: 2.5vw; font-size: 12px; gap: 2px; }
   .location svg { width: 12px; }
   .header-quote { display: none; }
   .menu-toggle { margin-left: auto; }

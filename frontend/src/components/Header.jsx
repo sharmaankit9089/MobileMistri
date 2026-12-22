@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
-import { Check, ChevronDown, ChevronRight, MapPin, Menu, PhoneCall, Search, Zap } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, MapPin, Menu, PhoneCall, Search } from "lucide-react";
 import Logo from "./Logo";
 import EnquirySheet from "./EnquirySheet";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "./ui/dialog";
@@ -27,8 +27,7 @@ function CityChooser() {
     <Dialog open={open} onOpenChange={value => { setOpen(value); setSearch(""); }}>
       <DialogTrigger asChild>
         <button className="location" data-testid="city-picker">
-          <strong>60–90 min <Zap size={16} fill="currentColor" /></strong>
-          <span><MapPin size={14} />{city?.name || "Select city"}<ChevronDown size={15} /></span>
+          <MapPin size={14} />{city?.name || "Select city"}<ChevronDown size={15} />
         </button>
       </DialogTrigger>
       <DialogContent className="mm-modal">

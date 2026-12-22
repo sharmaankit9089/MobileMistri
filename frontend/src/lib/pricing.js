@@ -2,8 +2,10 @@ import { SERVICES, SERVICE_ISSUES } from "./contentData";
 import rates from "./partRates.json";
 
 // The snapshot contains individual listed selling prices in whole INR.
-// 90 paise per listed rupee gives 10% off without rounding to whole rupees.
-const discountedPaise = rupees => rupees * 90;
+// All parts get the standard 10% offer; OEM parts get an additional 8% off.
+const discountedPaise = (rupees, partName = "") => partName.startsWith("OEM")
+  ? Math.round(rupees * 90 * 92 / 100)
+  : rupees * 90;
 const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 export const formatPrice = paise => currency.format(paise / 100);
 export const pricedModels = Object.keys(rates);
@@ -24,7 +26,7 @@ export function partOptions(model, service) {
   const parts = rates[model];
   const keys = service ? partsFor(service) : Object.keys(parts);
   const options = keys.flatMap(key => Object.entries(parts[key] || {}).map(([name, reference]) => ({
-    name, paise: discountedPaise(reference),
+    name, paise: discountedPaise(reference, name),
   })));
   return service ? options.sort((a, b) => a.paise - b.paise) : options;
 }
